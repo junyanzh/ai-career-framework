@@ -54,6 +54,21 @@ class OnboardingTests(unittest.TestCase):
             matches = [chunk for chunk in fenced_prompts(path.read_text(encoding="utf-8")) if "TEMPLATE_COMMIT.txt" in chunk]
             self.assertEqual(matches, [long], path.name)
 
+    def test_adoption_choices_and_optional_structure(self):
+        for relative in ("README.md", "START-HERE.md", "AGENTS.md", "prompts/initialize-workspace.md", "prompts/offline-bootstrap.md", "prompts/bootstrap-prompt.txt", "prompts/bootstrap-prompt-short.txt"):
+            content = (ROOT / relative).read_text(encoding="utf-8")
+            self.assertIn("自由設計", content, relative)
+            self.assertIn("GitHub", content, relative)
+            self.assertIn("Google", content, relative)
+        methodology = (ROOT / "METHODOLOGY.md").read_text(encoding="utf-8")
+        for category in ("Career Facts", "Personal Guidelines", "Opportunities", "Outputs"):
+            self.assertIn(category, methodology)
+        self.assertIn("一份私人文件", methodology)
+        self.assertIn("不強制", methodology)
+        adaptive = (ROOT / "prompts/adaptive-adoption.md").read_text(encoding="utf-8")
+        self.assertIn("已有工作區優先沿用", adaptive)
+        self.assertIn("沒有讀寫工具", adaptive)
+
     def test_docs_forbid_fork_as_private_workspace(self):
         for relative in ("START-HERE.md", "adapters/github/paths.md", "prompts/bootstrap-prompt.txt"):
             text = (ROOT / relative).read_text(encoding="utf-8")

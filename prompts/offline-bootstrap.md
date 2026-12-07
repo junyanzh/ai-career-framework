@@ -2,7 +2,15 @@
 
 作者：Zhuang Junyan（GitHub：`junyanzh`）
 
-這一份可以整篇貼給讀不到 GitHub 的 AI。Gemini 與 Perplexity 通常讀不到這個儲存庫，請用貼上。Claude Code 與 ChatGPT 通常可以直接讀 https://github.com/junyanzh/ai-career-framework ，不必貼這份。
+這一份可以整篇貼給讀不到 GitHub 的 AI，例如無法使用 GitHub 工具的 Gemini 或 Perplexity。它包含足夠的心法與操作指引，不必讀取其他網址才能採用自由設計方式。
+
+## 先選擇採用方式
+
+A：完整 GitHub 範本；B：完整 Google 雲端硬碟範本；C：自由設計。已有工作區就沿用。沒有工作區且不知道怎麼選時，建議從 C 開始。
+
+C 不限制儲存工具或格式。最小架構只要四類資訊：Career Facts（背景、技能、經歷、成果及待確認資訊）、Personal Guidelines（職涯目標、寫作及協作偏好）、Opportunities（職缺、分析、應徵及面試紀錄）、Outputs（履歷及其他生成內容）。可以全部放在一份私人筆記的四個章節。重要決策、未確認事項及下一步可附在相應章節。新對話讀取此筆記即可接續。資料多了才拆分，不要求 Schema、專案編號、腳本或版本控制。
+
+開始時先問使用者是否有舊資料及私人保存方式，再依需求協助整理。不能讀寫儲存空間時，提供可複製保存的完整文件或明確的修改內容，不宣稱已寫入。
 
 只能讀網頁、不能寫入你的私人儲存庫或雲端硬碟的 AI，可以依這份規則產生文字，但你必須自己把檔案存進私人工作區。它不能代替你按儲存。
 
@@ -12,7 +20,7 @@ GitHub 直接建立私人工作區：https://github.com/junyanzh/ai-career-works
 
 ## 必須遵守
 
-- 個人經歷只放在你自己的私人 GitHub 儲存庫或私人 Google 雲端硬碟。不要寫進公開框架，也不要寫進公開範本庫。
+- 個人經歷只放在你自己掌控的私人空間，例如私人 GitHub 儲存庫、私人 Google 雲端硬碟或本機文件。不要寫進公開框架，也不要寫進公開範本庫。
 - 不要 Fork 公開儲存庫。Fork 預設是公開的。
 - 已有工作區就接下去用，只補缺少的檔。不要覆蓋已有事實，也不要因為已有 workspace_id 就跳過缺的檔。
 - 設定檔寫 private 不算數。要在平台上看到擁有者是你，而且沒有公開連結或網域分享。
@@ -23,9 +31,9 @@ GitHub 直接建立私人工作區：https://github.com/junyanzh/ai-career-works
 - 沒有證據就不要寫成已確認。約數要保留「約」。職缺要求的技能若沒有證據，記成缺口，不要編造。
 - 匯入舊履歷之前，先拿掉客戶名稱與內部數字。私人儲存庫不代表雇主允許你把這些內容交給外部 AI。
 
-## 工作區長什麼樣子
+## 完整範本的參考結構
 
-一份工作區有這些位置：
+以下是 A、B 完整範本的參考結構；C 可以合併、拆分或改名，不必建立全部位置：
 
 - `facts/`：事實。履歷只能引用這裡已確認、且允許對外的主張。
 - `guidelines/`：寫作規則，不增加新事實。
@@ -41,7 +49,7 @@ GitHub 直接建立私人工作區：https://github.com/junyanzh/ai-career-works
 
 ## 開始時怎麼做
 
-先問資料放 GitHub 還是 Google 雲端硬碟，除非使用者已經有工作區。
+先確認已有工作區或選擇 A、B、C。若選 C，使用前面四類資訊與私人保存方式即可開始，不需執行下方的完整範本初始化。
 
 GitHub：向 API 確認 `junyanzh/ai-career-workspace` 存在、`is_template` 為真、檔案齊全。通過就用 generate 網址建立私人庫。失敗才改其他做法，並說明哪一項失敗。不要把 git clone 當成必要步驟。
 
@@ -52,7 +60,7 @@ GitHub：向 API 確認 `junyanzh/ai-career-workspace` 存在、`is_template` �
 ## 短提示詞
 
 ```text
-請用 https://github.com/junyanzh/ai-career-framework 幫我建立或接上私人職涯工作區。GitHub 請先向 API 確認 https://github.com/junyanzh/ai-career-workspace 存在、is_template 為真、檔案齊全，再用 https://github.com/junyanzh/ai-career-workspace/generate 。確認是我的私人空間之前不要寫入個人經歷。不要 Fork，也不要覆蓋已有檔案。
+請參考 https://github.com/junyanzh/ai-career-framework 的職涯知識管理心法，先了解我是否已有工作區，並讓我選擇 A：完整 GitHub 範本、B：完整 Google 雲端硬碟範本、C：自由設計（可沿用現有工具）。不確定時先推薦最簡單的方式，不要強制複製架構。只有選 A 才向 GitHub API 確認範本存在、is_template 為真、檔案齊全，再用 https://github.com/junyanzh/ai-career-workspace/generate 或適合的初始化路徑。確認私人權限之前不要寫入個人經歷；不要 Fork，不要覆蓋已有檔案。若讀不到框架，請依事實、個人規則、職涯機會、產出四類資訊分開管理，不虛構經歷，保留重要版本，並讓我選擇自己的方式。
 ```
 
 ## 接下來可以請 AI 做的事
@@ -65,4 +73,4 @@ GitHub：向 API 確認 `junyanzh/ai-career-workspace` 存在、`is_template` �
 - 分析職缺：要求對到證據或明確的缺口。
 - 產生與審閱履歷：草稿要等人看過。不要發明經歷。
 - 更新應徵、準備面試、記錄回饋：不推測拒絕原因，不代為寄信。
-- 換一個 AI：讀工作區的 `AGENTS.md` 與提示詞索引，不要靠上一段對話。
+- 換一個 AI：完整範本讀工作區的 `AGENTS.md` 與提示詞索引；自由設計讀自己的作業規則、最新事實、重要決定及下一步，不要靠上一段對話。

@@ -8,13 +8,14 @@
 
 ## 先做一個決定
 
-入口只有一份：[START-HERE.md](../START-HERE.md)。GitHub 與 Google 雲端硬碟走同一段提示詞，再由助理依工具選擇做法。
+入口是 [START-HERE.md](../START-HERE.md)。先理解 [核心心法](../METHODOLOGY.md)，再選完整 GitHub 範本、完整 Google 雲端硬碟範本或自由設計。
 
 - 有 GitHub 帳號：看 [GitHub 快速開始](quick-start-github.md)。不要 Fork。
 - 只用雲端硬碟：看 [Google 雲端硬碟快速開始](quick-start-google-drive.md)。
-- 已經有工作區：把網址交給助理，不要重建。
+- 自由設計：看 [自由採用指引](../prompts/adaptive-adoption.md)，可使用現有文件或其他私人工具。
+- 已經有工作區：把網址或現有文件交給助理，不要重建。
 
-提示詞的原文在 [prompts/bootstrap-prompt.txt](../prompts/bootstrap-prompt.txt)。不要改用較短的另一段，以免少了私人檢查。
+提示詞有 [短版](../prompts/bootstrap-prompt-short.txt) 與 [長版](../prompts/bootstrap-prompt.txt)。選完整範本時須依長版的私人權限檢查；自由設計則依自己的私人保存方式確認。
 
 ## 詞彙
 
