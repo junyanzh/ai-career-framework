@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/junyanzh/ai-career-framework/schemas/positioning.schema.json",
+  "title": "定位策略",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "document_type", "id", "target_id"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.0\\.0$" },
+    "document_type": { "const": "positioning" },
+    "id": {
+      "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+    },
+    "target_id": {
+      "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+    },
+    "summary": { "type": "string" },
+    "emphasize": { "type": "array", "items": { "type": "string" } },
+    "omit": { "type": "array", "items": { "type": "string" } },
+    "title_policy": { "type": "string" },
+    "risks": { "type": "array", "items": { "type": "string" } },
+    "interview_priorities": { "type": "array", "items": { "type": "string" } },
+    "custom": { "type": "object" }
+  }
+}

@@ -1,0 +1,28 @@
+# 任職空白檔。複製後放進 facts/employment.yaml。
+# organization：組織名稱。
+# organization_public_description：給外部讀者的一句背景，不寫個人功績。
+# official_title：正式職稱。functional_title 可省略，不可寫得更有權限。
+# start、end：YYYY-MM。仍在職則 end 留空且 current 為 true。
+# employment_type：full_time、part_time、contract、intern、other、unknown。
+schema_version: "1.0.0"
+document_type: employment_list
+records:
+  - id: emp-replace-me
+    organization: ""
+    organization_public_description: ""
+    official_title: ""
+    functional_title: ""
+    location: ""
+    start: null
+    end: null
+    current: false
+    employment_type: unknown
+    summary: ""
+    verification:
+      status: unresolved
+      external_use: undecided
+      confidentiality: internal
+      source: ""
+      source_type: user_statement
+      verified_on: null
+    custom: {}

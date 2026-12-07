@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/junyanzh/ai-career-framework/schemas/workspace-config.schema.json",
+  "title": "工作區設定",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "document_type", "framework_version", "workspace_id", "backend"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.0\\.0$" },
+    "document_type": { "const": "workspace_config" },
+    "framework_version": { "type": "string", "pattern": "^1\\.0\\.0$" },
+    "workspace_id": {
+      "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+    },
+    "display_name": { "type": "string" },
+    "backend": {
+      "type": "string",
+      "enum": ["unconfigured", "github", "google_drive"]
+    },
+    "locale": { "type": "string" },
+    "timezone": { "type": "string" },
+    "created_on": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+      ]
+    },
+    "visibility": {
+      "type": "string",
+      "enum": ["private", "unknown"]
+    },
+    "preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "resume_length": { "type": "string" },
+        "primary_language": { "type": "string" },
+        "regional_convention": { "type": "string" },
+        "tone": { "type": "string" }
+      }
+    },
+    "migration_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["recorded_on", "note"],
+        "properties": {
+          "recorded_on": { "type": "string" },
+          "from_backend": { "type": "string" },
+          "to_backend": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "custom": { "type": "object" }
+  }
+}

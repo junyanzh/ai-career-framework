@@ -1,0 +1,18 @@
+schema_version: "1.0.0"
+document_type: certification_list
+records:
+  - id: crt-wanbei-db
+    name: 資料庫應用結業證明
+    issuer: 灣北科技大學
+    start: null
+    end: "2017-06"
+    status_note: 校內結業，不是雲端廠商證照，也不表示目前有效的專業認證
+    show_dates_externally: false
+    verification:
+      status: confirmed
+      external_use: undecided
+      confidentiality: internal
+      source: 虛構人物設定
+      source_type: user_statement
+      verified_on: "2026-03-01"
+    custom: {}

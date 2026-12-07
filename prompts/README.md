@@ -1,0 +1,21 @@
+# 提示詞
+
+這些檔案給人複製給自己的 AI 助理。它們不是自動執行的程式。
+
+| 檔案 | 流程 |
+| --- | --- |
+| `initialize-workspace.md` | 建立或找到私人工作區 |
+| `import-existing-resume.md` | 匯入舊履歷 |
+| `career-discovery.md` | 沒有履歷時的訪談 |
+| `add-project-fact.md` | 新增經歷並避免重複 |
+| `update-career-fact.md` | 更正事實並保留舊句 |
+| `analyze-job-description.md` | 分析職缺 |
+| `generate-targeted-resume.md` | 產生履歷草稿 |
+| `review-resume.md` | 審閱內容 |
+| `prepare-interview.md` | 面試準備 |
+| `track-application.md` | 應徵追蹤 |
+| `record-interview-feedback.md` | 記錄回饋與結果 |
+| `sync-workspace.md` | 多個助理交接 |
+| `export-and-migrate.md` | 備份與換存放處 |
+
+每份都包含 GitHub 與 Google 雲端硬碟的做法，以及一段可複製的提示詞。

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json",
+  "title": "共用欄位",
+  "description": "職涯工作區各文件共用的識別碼、日期與查核狀態。人類可讀的說明見 docs/data-model.md。",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 80,
+      "pattern": "^(per|emp|skl|prj|clm|edu|crt|tgt|req|app|res|int|qst|dec|opp|ws|pos|anl|ses)-[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "穩定識別碼。前綴表示種類，後面接小寫英文、數字與連字號。建立後不要改。"
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "這則資料目前的查核狀態。confirmed 表示本人已確認。imported_unverified 表示從舊履歷或檔案匯入、尚未確認。estimate 表示約略數字或範圍。unresolved 表示還不知道。contradictory 表示來源互相衝突。",
+          "enum": [
+            "confirmed",
+            "imported_unverified",
+            "estimate",
+            "unresolved",
+            "contradictory"
+          ]
+        },
+        "external_use": {
+          "type": "string",
+          "description": "能否寫進對外履歷或面試對外說法。approved 可以。withheld 不可以。undecided 表示還沒決定。",
+          "enum": ["approved", "withheld", "undecided"]
+        },
+        "confidentiality": {
+          "type": "string",
+          "description": "機密等級。public_ok 可以公開討論。internal 留在私人工作區。confidential 連私人工作區也要盡量少寫細節，且不得進入對外文件。",
+          "enum": ["public_ok", "internal", "confidential"]
+        },
+        "source": {
+          "type": "string",
+          "description": "這則資料從哪裡來，用一句人話寫清楚。"
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "user_statement",
+            "document",
+            "legacy_resume",
+            "correction",
+            "estimate_note",
+            "external_record"
+          ]
+        },
+        "verified_on": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+          ]
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/junyanzh/ai-career-framework/schemas/employment.schema.json",
+  "title": "任職紀錄",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "document_type", "records"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.0\\.0$" },
+    "document_type": { "const": "employment_list" },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "organization"],
+        "properties": {
+          "id": {
+            "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+          },
+          "organization": { "type": "string" },
+          "organization_public_description": { "type": "string" },
+          "official_title": { "type": "string" },
+          "functional_title": { "type": "string" },
+          "location": { "type": "string" },
+          "start": {
+            "anyOf": [
+              { "type": "null" },
+              { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" }
+            ]
+          },
+          "end": {
+            "anyOf": [
+              { "type": "null" },
+              { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" }
+            ]
+          },
+          "current": { "type": "boolean" },
+          "employment_type": {
+            "type": "string",
+            "enum": ["full_time", "part_time", "contract", "intern", "other", "unknown"]
+          },
+          "summary": { "type": "string" },
+          "verification": {
+            "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/verification"
+          },
+          "custom": { "type": "object" }
+        }
+      }
+    }
+  }
+}

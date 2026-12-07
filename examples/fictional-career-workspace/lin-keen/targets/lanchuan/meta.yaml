@@ -1,0 +1,16 @@
+schema_version: "1.0.0"
+document_type: target
+id: tgt-lanchuan
+company: 嵐川數據
+role_title: 資料分析師
+requisition_id: LC-DA-18
+location: 台北市
+source_url: ""
+source_note: 虛構職缺
+captured_on: "2026-10-20"
+workplace: 未寫明
+unknown_fields:
+  - 是否需要獨立統計研究經驗
+application_id: app-lanchuan
+custom:
+  fictional: true

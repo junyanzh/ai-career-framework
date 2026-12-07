@@ -1,0 +1,39 @@
+schema_version: "1.0.0"
+document_type: profile
+id: per-self
+display_name: 林可恩
+headline: 產品工程師
+location: 台北市
+languages:
+  - name: 繁體中文
+    proficiency: 日常與文書
+    verification:
+      status: confirmed
+      external_use: approved
+      confidentiality: public_ok
+      source: 虛構人物設定
+      source_type: user_statement
+      verified_on: "2026-03-01"
+  - name: 英文
+    proficiency: 可讀寫技術文件；會議經驗尚未逐項確認
+    verification:
+      status: unresolved
+      external_use: undecided
+      confidentiality: internal
+      source: 本人只說可讀文件，會議次數未知
+      source_type: user_statement
+      verified_on: null
+summary: 做過預約產品與倉儲系統的開發，範圍以各專案主張為準。
+contacts:
+  - channel: email
+    value: keen.lin.example@example.com
+    external_use: approved
+verification:
+  status: confirmed
+  external_use: approved
+  confidentiality: internal
+  source: 虛構例子
+  source_type: user_statement
+  verified_on: "2026-03-01"
+custom:
+  fictional: true

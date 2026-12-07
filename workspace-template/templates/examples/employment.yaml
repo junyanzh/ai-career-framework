@@ -1,0 +1,22 @@
+schema_version: "1.0.0"
+document_type: employment_list
+records:
+  - id: emp-example-hean
+    organization: 河岸文具股份有限公司
+    organization_public_description: 在幾個城市設有門市的文具零售公司。
+    official_title: 門市主任
+    functional_title: ""
+    location: 台中市
+    start: "2021-04"
+    end: null
+    current: true
+    employment_type: full_time
+    summary: 負責一間門市的櫃位與兼職排班。不是全公司營運負責人。
+    verification:
+      status: confirmed
+      external_use: approved
+      confidentiality: internal
+      source: 虛構範例
+      source_type: user_statement
+      verified_on: "2026-01-15"
+    custom: {}

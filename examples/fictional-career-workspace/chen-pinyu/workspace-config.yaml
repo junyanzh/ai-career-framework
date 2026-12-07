@@ -1,0 +1,23 @@
+schema_version: "1.0.0"
+document_type: workspace_config
+framework_version: "1.0.0"
+workspace_id: ws-chen-pinyu
+display_name: 陳品妤的職涯工作區（虛構）
+backend: google_drive
+locale: zh-Hant
+timezone: Asia/Taipei
+created_on: "2026-08-01"
+visibility: private
+preferences:
+  resume_length: 繁體中文，一頁，不放照片與薪資
+  primary_language: zh-Hant
+  regional_convention: taiwan
+  tone: 具體、平實、不誇大
+migration_history:
+  - recorded_on: "2026-08-01"
+    from_backend: unconfigured
+    to_backend: google_drive
+    note: 虛構例子直接以雲端硬碟為後端。沒有從 GitHub 遷入。
+custom:
+  fictional: true
+  drive_test: simulated

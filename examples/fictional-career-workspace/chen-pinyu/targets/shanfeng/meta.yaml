@@ -1,0 +1,18 @@
+schema_version: "1.0.0"
+document_type: target
+id: tgt-shanfeng
+company: 山風餐飲集團
+role_title: 營運督導
+requisition_id: ""
+location: 高雄市
+source_url: ""
+source_note: 虛構職缺，朋友轉寄的文字
+captured_on: "2026-09-02"
+workplace: 需巡店，比例未寫
+unknown_fields:
+  - 是否負責損益
+  - 巡店比例
+  - 職缺編號
+application_id: app-shanfeng
+custom:
+  fictional: true

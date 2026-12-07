@@ -1,0 +1,41 @@
+schema_version: "1.0.0"
+document_type: employment_list
+records:
+  - id: emp-qinghe
+    organization: 青禾生活百貨股份有限公司
+    organization_public_description: 在南台灣有多間門市的生活百貨。
+    official_title: 區營運主任
+    functional_title: ""
+    location: 高雄市
+    start: "2021-02"
+    end: null
+    current: true
+    employment_type: full_time
+    summary: 負責四間門市的排班執行與異常回報。制度核定在區經理。
+    verification:
+      status: confirmed
+      external_use: approved
+      confidentiality: internal
+      source: 2026-08-03 本人確認門市數與職稱
+      source_type: user_statement
+      verified_on: "2026-08-03"
+    custom: {}
+  - id: emp-mixiang
+    organization: 米香烘焙有限公司
+    organization_public_description: 有數間門市的烘焙店，此段只涵蓋其中一間。
+    official_title: 店長
+    functional_title: ""
+    location: 台南市
+    start: "2016-02"
+    end: "2021-01"
+    current: false
+    employment_type: full_time
+    summary: 管理一間門市的班表、訂貨與現場。不是全公司店務負責人。
+    verification:
+      status: confirmed
+      external_use: approved
+      confidentiality: internal
+      source: 2026-08-03 本人確認只負責一間店
+      source_type: user_statement
+      verified_on: "2026-08-03"
+    custom: {}

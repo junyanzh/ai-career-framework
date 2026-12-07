@@ -1,0 +1,18 @@
+schema_version: "1.0.0"
+document_type: workspace_config
+framework_version: "1.0.0"
+workspace_id: ws-lin-keen
+display_name: 林可恩的職涯工作區（虛構）
+backend: github
+locale: zh-Hant
+timezone: Asia/Taipei
+created_on: "2026-03-01"
+visibility: private
+preferences:
+  resume_length: 繁體中文，兩頁以內，不放照片
+  primary_language: zh-Hant
+  regional_convention: taiwan
+  tone: 具體、平實、不誇大
+migration_history: []
+custom:
+  fictional: true

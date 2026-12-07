@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/junyanzh/ai-career-framework/schemas/application.schema.json",
+  "title": "應徵或機會紀錄",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "document_type", "id", "company", "position", "status", "kind"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.0\\.0$" },
+    "document_type": { "const": "application" },
+    "id": {
+      "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+    },
+    "kind": { "type": "string", "enum": ["application", "networking", "informal"] },
+    "company": { "type": "string" },
+    "position": { "type": "string" },
+    "requisition_id": { "type": "string" },
+    "location": { "type": "string" },
+    "source": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": [
+        "identified",
+        "analyzing",
+        "interested",
+        "resume_preparation",
+        "ready_to_apply",
+        "applied",
+        "recruiter_screening",
+        "interviewing",
+        "offer",
+        "rejected",
+        "withdrawn",
+        "on_hold",
+        "closed"
+      ]
+    },
+    "submission_confirmed": { "type": "boolean" },
+    "application_date": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+      ]
+    },
+    "resume_version_id": {
+      "anyOf": [
+        { "type": "null" },
+        { "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id" }
+      ]
+    },
+    "target_id": {
+      "anyOf": [
+        { "type": "null" },
+        { "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id" }
+      ]
+    },
+    "recruiter_feedback": { "type": "string" },
+    "hiring_manager_feedback": { "type": "string" },
+    "next_action": { "type": "string" },
+    "follow_up_date": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+      ]
+    },
+    "outcome": { "type": "string" },
+    "outcome_explicit": { "type": "boolean" },
+    "rejection_reason_quote": { "type": "string" },
+    "last_updated": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+      ]
+    },
+    "custom": { "type": "object" }
+  }
+}

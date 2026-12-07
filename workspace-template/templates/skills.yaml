@@ -1,0 +1,18 @@
+# 技能空白檔。evidence_ids 指向已存在的 clm- 或 prj- 編號。
+# 沒有證據時，verification.status 用 unresolved 或 imported_unverified，不要用 confirmed。
+schema_version: "1.0.0"
+document_type: skill_list
+skills:
+  - id: skl-replace-me
+    name: ""
+    category: ""
+    evidence_ids: []
+    proficiency_note: ""
+    verification:
+      status: unresolved
+      external_use: undecided
+      confidentiality: internal
+      source: ""
+      source_type: user_statement
+      verified_on: null
+    custom: {}

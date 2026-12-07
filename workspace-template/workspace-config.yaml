@@ -1,0 +1,17 @@
+schema_version: "1.0.0"
+document_type: workspace_config
+framework_version: "1.0.0"
+workspace_id: ws-replace-me
+display_name: ""
+backend: unconfigured
+locale: zh-Hant
+timezone: Asia/Taipei
+created_on: null
+visibility: private
+preferences:
+  resume_length: 依目標地區習慣，不預設頁數
+  primary_language: zh-Hant
+  regional_convention: taiwan
+  tone: 具體、平實、不誇大
+migration_history: []
+custom: {}
