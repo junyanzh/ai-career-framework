@@ -112,8 +112,9 @@ class FrameworkTests(unittest.TestCase):
         for logical in ("facts/profile.yaml", "job-tracker/applications.csv", "workspace-state/session-log.md"):
             self.assertIn(logical, text)
         script = (ROOT / "adapters/google-drive/initialize.gs").read_text(encoding="utf-8")
-        self.assertIn("已有工作區，不重建", script)
-        self.assertIn("assertPrivate_", script)
+        self.assertIn("已有 workspace_id 不代表初始化完成", script)
+        self.assertNotIn("isExistingWorkspace_", script)
+        self.assertIn("assertOwnedAndPrivate_", script)
         self.assertNotIn("setSharing", script)
         self.assertNotIn("addEditor", script)
 

@@ -7,7 +7,7 @@
 `initialize.gs` 會：
 
 - 尋找或建立「我的 AI 職涯工作區」。
-- 若設定文件裡已經有真實的 `workspace_id`，直接回傳網址，不重建。
+- 已有 `workspace_id` 仍會對照清單，只建立缺少的檔。除了工作區索引，不改既有內文。
 - 依 `folder-manifest.json` 建立缺少的資料夾、Google 文件、試算表與索引。
 - 文件內容從公開框架的 `workspace-template/` 讀取，因此與 GitHub 形式是同一套文字。
 - 已存在的檔案略過，不覆蓋。

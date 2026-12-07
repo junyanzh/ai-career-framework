@@ -7,7 +7,7 @@
 | 層 | 是什麼 | 放哪裡 |
 | --- | --- | --- |
 | 公開框架 | 說明、提示詞、檢查工具、虛構例子、範本的維護來源 | `junyanzh/ai-career-framework` 的 `workspace-template/` |
-| 公開範本庫 | 只有空白工作區，給 GitHub Template 使用 | `junyanzh/ai-career-workspace`（作者尚未建立；建立步驟見 [owner-setup.md](owner-setup.md)） |
+| 公開範本庫 | 只有空白工作區，已設成 GitHub Template | [junyanzh/ai-career-workspace](https://github.com/junyanzh/ai-career-workspace)。內容由發布流程從 `workspace-template/` 推出，不會自動改使用者的私人複本 |
 | 私人工作區 | 某個人的事實、職缺、履歷、應徵 | 使用者自己的私人 GitHub 儲存庫或雲端硬碟 |
 | 產生結果 | 針對某個職缺寫出的履歷 | 工作區裡的 `resumes/`，它不是事實來源 |
 
