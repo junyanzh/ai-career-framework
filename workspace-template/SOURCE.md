@@ -6,7 +6,7 @@
 這是職涯工作區的空白範本，不是框架的開發儲存庫。
 
 - 框架：https://github.com/junyanzh/ai-career-framework
-- 框架版本：1.1.1
+- 框架版本：1.1.2
 - 資料模型版本：1.0.0（與此前的工作區相容，只追加選填欄位）
 - 公開範本庫：https://github.com/junyanzh/ai-career-workspace （已設成 Template。這份目錄再改之後，要等框架的發布流程才會出現在該庫）
 

@@ -1,2 +1,4 @@
-pyyaml>=6
-jsonschema>=4.18
+# Python 3.9 或更新。這兩套是純 Python 或有通用 wheel，舊版 pip 也能裝。
+# 若安裝失敗，先在虛擬環境執行 python -m pip install --upgrade pip。
+PyYAML==6.0.1
+jsonschema==4.17.3

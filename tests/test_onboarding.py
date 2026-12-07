@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import os
+import stat
 import subprocess
 import sys
 import tempfile
+import textwrap
 import unittest
 from pathlib import Path
 
@@ -97,6 +100,93 @@ class OnboardingTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("未設定部署金鑰", result.stderr)
         self.assertNotIn("git@github.com", result.stderr + result.stdout)
+
+    def test_init_script_survives_bsd_sed_and_can_resume(self):
+        script = ROOT / "adapters" / "github" / "init-workspace.sh"
+        text = script.read_text(encoding="utf-8")
+        self.assertNotIn("sed -i", text)
+        self.assertNotIn("grep -P", text)
+        self.assertNotIn("readlink -f", text)
+        with tempfile.TemporaryDirectory() as tmp:
+            bindir = Path(tmp) / "bin"
+            bindir.mkdir()
+            sed = bindir / "sed"
+            sed.write_text(
+                "#!/bin/sh\n"
+                "for arg in \"$@\"; do\n"
+                "  if [ \"$arg\" = \"-i\" ]; then\n"
+                "    echo 'sed: -e: No such file or directory' >&2\n"
+                "    exit 1\n"
+                "  fi\n"
+                "done\n"
+                "exit 0\n",
+                encoding="utf-8",
+            )
+            sed.chmod(sed.stat().st_mode | stat.S_IEXEC)
+            env = os.environ.copy()
+            env["PATH"] = str(bindir) + os.pathsep + env.get("PATH", "")
+            dest = Path(tmp) / "career"
+            subprocess.run(["bash", str(script), str(dest)], check=True, cwd=ROOT, env=env)
+            config = (dest / "workspace-config.yaml").read_text(encoding="utf-8")
+            self.assertNotIn("workspace_id: ws-replace-me", config)
+            self.assertFalse((dest / ".init-incomplete").exists())
+            again = subprocess.run(["bash", str(script), str(dest)], cwd=ROOT, env=env, capture_output=True, text=True)
+            self.assertNotEqual(again.returncode, 0)
+
+            partial = Path(tmp) / "partial"
+            partial.mkdir()
+            subprocess.run(["cp", "-R", str(ROOT / "workspace-template") + "/.", str(partial)], check=True)
+            (partial / ".init-incomplete").write_text("未完成\n", encoding="utf-8")
+            subprocess.run(["bash", str(script), str(partial)], check=True, cwd=ROOT, env=env)
+            resumed = (partial / "workspace-config.yaml").read_text(encoding="utf-8")
+            self.assertNotIn("workspace_id: ws-replace-me", resumed)
+            self.assertIn("backend: github", resumed)
+            self.assertFalse((partial / ".init-incomplete").exists())
+
+    def test_init_script_rejects_old_python_before_writing(self):
+        script = ROOT / "adapters" / "github" / "init-workspace.sh"
+        with tempfile.TemporaryDirectory() as tmp:
+            bindir = Path(tmp) / "bin"
+            bindir.mkdir()
+            fake = bindir / "python3"
+            fake.write_text(
+                textwrap.dedent(
+                    """\
+                    #!/bin/sh
+                    if [ "$1" = "-c" ]; then
+                      printf '%s' "$2" | grep -q version_info || exit 0
+                      exit 1
+                    fi
+                    exit 1
+                    """
+                ),
+                encoding="utf-8",
+            )
+            fake.chmod(fake.stat().st_mode | stat.S_IEXEC)
+            env = os.environ.copy()
+            env["PATH"] = str(bindir) + os.pathsep + env.get("PATH", "")
+            dest = Path(tmp) / "career"
+            result = subprocess.run(["bash", str(script), str(dest)], cwd=ROOT, env=env, capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("Python 3.9", result.stderr)
+            self.assertFalse(dest.exists())
+
+    def test_offline_bootstrap_matches_sources(self):
+        offline = (ROOT / "prompts" / "offline-bootstrap.md").read_text(encoding="utf-8")
+        short = (ROOT / "prompts" / "bootstrap-prompt-short.txt").read_text(encoding="utf-8").strip()
+        self.assertIn(short, offline)
+        caveat = "匯入舊履歷之前，先拿掉客戶名稱與內部數字。私人儲存庫不代表雇主允許你把這些內容交給外部 AI。"
+        self.assertIn(caveat, offline)
+        self.assertIn(caveat, (ROOT / "docs" / "privacy-and-security.md").read_text(encoding="utf-8"))
+        self.assertIn(caveat, (ROOT / "prompts" / "import-existing-resume.md").read_text(encoding="utf-8"))
+        for name in ("facts", "guidelines", "targets", "interview-prep", "job-tracker", "resumes", "renderer", "templates", "workspace-state", "archive"):
+            self.assertTrue((ROOT / "workspace-template" / name).is_dir())
+            self.assertIn(f"`{name}/`", offline)
+        prompts_url = "https://github.com/junyanzh/ai-career-framework/blob/main/prompts/README.md"
+        self.assertIn(prompts_url, offline)
+        self.assertIn(prompts_url, (ROOT / "workspace-template" / "workspace-config.yaml").read_text(encoding="utf-8"))
+        self.assertIn("Gemini", (ROOT / "README.md").read_text(encoding="utf-8"))
+        self.assertIn("Gemini", (ROOT / "START-HERE.md").read_text(encoding="utf-8"))
 
     def test_drive_access_rules(self):
         self.assertTrue(assess_drive_access("PRIVATE", "me@example.com", "me@example.com", 0, 0)["ok"])
