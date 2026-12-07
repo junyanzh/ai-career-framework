@@ -2,7 +2,7 @@
 
 個人工作區必須是使用者自己帳號下的私人儲存庫。不要 Fork `ai-career-framework` 或 `ai-career-workspace`。Fork 預設是公開的。
 
-`junyanzh/ai-career-workspace` 是計畫中的公開範本庫。在作者完成 [手動設定](../../docs/owner-setup.md) 之前，路徑 A、B、C 不能用。這時改走路徑 D 或 E，並告訴使用者範本庫尚未上線。
+`junyanzh/ai-career-workspace` 是公開範本庫。使用路徑 A、B、C 之前，先查 GitHub API，不要靠舊文件假設它不存在。檢查項目是：儲存庫存在、`is_template` 為 true、不是私人庫、目錄包含框架 `workspace-template` 的檔案、`TEMPLATE_COMMIT.txt` 是 40 字元的提交編號。工具是 `python3 tools/check_template_repo.py --live`。任一項失敗才改走路徑 D 或 E，並寫明失敗原因。
 
 設定檔裡的 `visibility` 不能代替平台上的 Private 標示。`visibility_check.method` 在確認前必須維持 `not_checked`。確認時記下方法、日期、擁有者，以及你實際看到的證據，再把 `platform_private` 設成 true。沒看到就不要設。
 
@@ -22,15 +22,15 @@ POST /repos/junyanzh/ai-career-workspace/generate
 
 這條 API 沒有在這個框架的測試裡被呼叫過。
 
-## 路徑 B：網頁
+## 路徑 B：網頁（GitHub 使用者的直接入口）
 
-請使用者打開：
+檢查通過後，請使用者打開：
 
 https://github.com/junyanzh/ai-career-workspace/generate
 
 選自己的帳號、輸入名稱、選 Private、建立，然後把新網址交回來。使用者不必逐一複製檔案。助理接手後做與路徑 A 相同的確認和設定，方法記 `github_web`。
 
-在範本庫不存在時，這個網址打不開。不要把這一步說成已經成功。
+若 API 檢查失敗，不要把這個網址說成已經建立成功。
 
 ## 路徑 C：GitHub CLI
 

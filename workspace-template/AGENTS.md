@@ -2,6 +2,8 @@
 
 這份文件放在使用者的私人職涯工作區。它不是公開框架的貢獻說明。若這份文件和口頭臨時要求衝突，以使用者這一次的明確指示為準，並把影響寫回事實檔。
 
+後續流程不要依賴當初那一次對話。提示詞索引在 `workspace-config.yaml` 的 `prompts_index_url`。若該欄是空的，改開 `provenance.framework_url` 後面的 `/blob/main/prompts/README.md`，也就是 https://github.com/junyanzh/ai-career-framework/blob/main/prompts/README.md 。
+
 ## 開始之前
 
 1. 確認你讀得到這個工作區。這次若要修改，確認你寫得進去。做不到就說明缺的權限和最短手動步驟，不要宣稱已經寫好。

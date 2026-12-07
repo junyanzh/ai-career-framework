@@ -1,8 +1,28 @@
 # 驗證報告
 
+## 1.1.1 冷啟動
+
+建議版本 1.1.1。尚未打標籤。範本庫已存在：https://github.com/junyanzh/ai-career-workspace ，`is_template` 為 true。發布流程曾成功，`TEMPLATE_COMMIT.txt` 在檢查當下是 `33f3c92a434663316aec9a5b4ddac4f79c45fd9a`。這次框架變更合併後，檔案內容會暫時與範本庫不同，直到作者再跑 `publish-workspace-template`。
+
+| 情境 | 等級 | 說明 |
+| --- | --- | --- |
+| 公開範本庫存在、是 Template、TEMPLATE_COMMIT 為 40 字元、路徑涵蓋本機 workspace-template | Actually tested | `tools/check_template_repo.py --live` 與單元測試會打公開 API |
+| 比對函式在缺少 is_template 或缺少檔案時失敗 | Actually tested | 用假資料，不連線 |
+| 短提示詞在 README 與 START-HERE 相同，且不含「尚未上線」 | Actually tested | 字串比對 |
+| 長提示詞與 initialize-workspace.md 相同 | Actually tested | 字串比對 |
+| 已有 workspace_id 仍要補缺少的雲端硬碟檔 | Actually tested | `drive_init_plan.plan` |
+| 雲端硬碟分享規則：非 PRIVATE、有其他人或擁有者不符即失敗 | Actually tested | Python 判斷函式。Apps Script 有相同條件，但沒有在 Google 執行 |
+| Apps Script 索引含 id 與 url，且不因 workspace_id 提前返回 | Actually tested | 讀程式原文。沒有在雲端硬碟跑 |
+| generate 網頁實際建立私人庫 | Not tested | 沒有代替使用者按建立 |
+| 範本 API 建立私人庫 | Not tested | 沒有呼叫 generate |
+| 雲端硬碟實機續建與分享檢查 | Not tested | 沒有登入 Google |
+| 合併後再發布，使範本庫內容與框架一致 | Not tested | 依指示不在合併前跑發布流程 |
+
 ## 1.1.0 初始化
 
-建議版本 1.1.0。尚未打標籤。範本庫 `junyanzh/ai-career-workspace` 尚不存在，因此凡是依賴它的路徑都不是實測。
+以下是 1.1.0 撰寫當下的紀錄。當時範本庫還沒有。現況見上方 1.1.1。
+
+建議版本 1.1.0。尚未打標籤。撰寫當時 `junyanzh/ai-career-workspace` 尚不存在，因此當時凡是依賴它的路徑都不是實測。
 
 | 情境 | 等級 | 說明 |
 | --- | --- | --- |

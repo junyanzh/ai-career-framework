@@ -67,7 +67,6 @@ TITLES = {
 }
 
 CONFIG_TITLE = "工作區設定"
-PLACEHOLDER_ID = "ws-replace-me"
 
 
 def kind_for(path: Path) -> str:
@@ -135,14 +134,31 @@ def load_committed() -> list[dict]:
     return data["items"]
 
 
-def plan(items: list[dict], existing_titles: set[str], config_text: str | None) -> dict:
-    """existing_titles 是資料夾裡已有的檔名。config_text 是已存在的設定文件內文。"""
-    if config_text and PLACEHOLDER_ID not in config_text and "workspace_id:" in config_text:
-        return {"mode": "existing_workspace", "create": [], "skip": [item["title"] for item in items]}
+def assess_drive_access(access: str, owner_email: str, active_email: str, viewers: int, editors: int) -> dict:
+    """與 initialize.gs 的 assertOwnedAndPrivate_ 使用同一套條件。"""
+    problems = []
+    if access != "PRIVATE":
+        problems.append("分享不是私人")
+    if viewers or editors:
+        problems.append("有其他檢視者或編輯者")
+    if active_email and owner_email and active_email.lower() != owner_email.lower():
+        problems.append("擁有者不是目前登入者")
+    return {"ok": not problems, "problems": problems}
+
+
+def plan(items: list[dict], existing_titles: set[str], config_text: str | None = None) -> dict:
+    """已有 workspace_id 也不代表初始化完成。只略過已存在的檔，其餘仍要建立。
+
+    config_text 保留參數以便呼叫端傳入，但不再用來跳過整份清單。
+    """
+    del config_text
     create = []
     skip = []
     for item in items:
         if item["logical_path"] == ".":
+            continue
+        if item.get("generated"):
+            create.append(item)
             continue
         if item["title"] in existing_titles:
             skip.append(item)

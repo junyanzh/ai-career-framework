@@ -1,0 +1,1 @@
+請用 https://github.com/junyanzh/ai-career-framework 幫我建立或接上私人職涯工作區。GitHub 請先向 API 確認 https://github.com/junyanzh/ai-career-workspace 存在、is_template 為真、檔案齊全，再用 https://github.com/junyanzh/ai-career-workspace/generate 。確認是我的私人空間之前不要寫入個人經歷。不要 Fork，也不要覆蓋已有檔案。

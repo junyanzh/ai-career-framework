@@ -50,7 +50,7 @@
 
 ## GitHub
 
-依路徑 A 到 E。A、B、C 依賴尚未建立的範本庫，在作者完成設定前不要宣稱它們可用。D 與 E 現在就可以說明；E 的本機指令有測試，但不會建立遠端。詳見 [paths.md](../adapters/github/paths.md)。
+先用 `tools/check_template_repo.py` 的同一套判斷，或直接查 GitHub API：儲存庫存在、`is_template` 為 true、公開、路徑涵蓋框架的 `workspace-template`、`TEMPLATE_COMMIT.txt` 是提交編號。通過就用 generate 網址或範本 API。任一項失敗才改走連線寫入或本機複製，並說明失敗原因。詳見 [paths.md](../adapters/github/paths.md)。
 
 ## Google 雲端硬碟
 
@@ -62,17 +62,19 @@
 
 ## 複製給 AI 的提示詞
 
+短版給使用者，長版與 [bootstrap-prompt.txt](bootstrap-prompt.txt) 相同：
+
 ```text
 請閱讀 https://github.com/junyanzh/ai-career-framework 的 README.md、START-HERE.md 與 prompts/initialize-workspace.md，然後幫我處理職涯工作區。
 
 你必須依序做完，做完之前不要寫入我的個人經歷：
-1. 讀公開框架的 README 與初始化說明。
-2. 確認我是否已經有私人職涯工作區。有的話讀取它的設定與現況，不要重建，也不要覆蓋已有事實。
+1. 讀公開框架的 README 與初始化說明。後續流程以 workspace-config.yaml 的 prompts_index_url 為準，不要依賴這一次對話。
+2. 確認我是否已經有私人職涯工作區。有的話讀取它並只補缺少的檔，不要覆蓋已有事實。已有 workspace_id 不代表初始化已完成。
 3. 若沒有，問我要放在 GitHub 還是 Google 雲端硬碟。只問這個選擇。
-4. 看你現在有哪些工具：GitHub 連線、網頁、終端機，或只有雲端硬碟。
-5. GitHub 依能力選擇一種方式，不要 Fork 公開儲存庫。在 junyanzh/ai-career-workspace 已經存在時，優先用它當範本建立私人儲存庫。若那個範本庫還沒有，就改用框架裡的 workspace-template，並明白告訴我範本庫尚未上線。不要把 git clone 當成必要步驟。
-6. Google 雲端硬碟：在我的雲端硬碟建立私人資料夾，寫入完整說明與範本，建立應徵試算表與索引。不要只建空資料夾。已有同名工作區就只補缺少的檔，不要覆蓋既有內容。
-7. 產生新的 workspace_id。設定 backend、created_on、framework_version、schema_version、框架網址與範本版本。
+4. 看你現在有哪些工具。不要把舊文件裡「範本庫尚未建立」當成事實，每次都向 GitHub 查。
+5. GitHub：讀取 https://github.com/junyanzh/ai-career-workspace 的 is_template、可見性、目錄與 TEMPLATE_COMMIT.txt，並與框架的 workspace-template 清單比對。檢查通過就用 https://github.com/junyanzh/ai-career-workspace/generate 建立私人儲存庫，private 必須為 true。檢查失敗才改用其他路徑，並說明哪一項失敗。不要 Fork。不要把 git clone 當成必要步驟。
+6. Google 雲端硬碟：對照清單只建立缺少的檔，寫入完整說明、應徵試算表，以及含檔案網址與 id 的索引。不要覆蓋既有內容。確認擁有者是我、沒有知道連結的任何人、沒有網域分享、沒有其他檢視者。
+7. 沒有 workspace_id 時才產生新的。設定 backend、created_on、framework_version、schema_version、框架網址與範本版本。
 8. 向平台確認這個工作區的擁有者是我，而且是私人的。設定檔寫 private 不算數。
 9. 確認你讀得到、也寫得進這個工作區。
 10. 把工作區網址給我。

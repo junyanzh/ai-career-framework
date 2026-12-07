@@ -1,45 +1,43 @@
 /**
  * 在你自己的 Google 帳號建立或續建職涯工作區。
  *
- * 內容從公開框架的 workspace-template 讀取，不在這支程式裡另寫一份資料模型。
- * 已存在的檔案不會覆蓋。已有真實 workspace_id 的工作區會直接交回網址。
- * 不會變更分享對象，也不會把資料夾分享出去。
+ * 已有 workspace_id 不代表初始化完成。每次都對照清單，只建立缺少的檔案。
+ * 除了「工作區索引」這份產生的對照表，既有檔案的內文一律不改。
+ * 每個資料夾與檔案都要是私人。拒絕 ANYONE、ANYONE_WITH_LINK、DOMAIN、DOMAIN_WITH_LINK。
+ * 沒有其他檢視或編輯者。
+ * 讀得到擁有者信箱時，必須是目前登入者。
  *
- * 框架作者沒有在真實雲端硬碟執行過這支程式。能用的是程式裡的判斷；
- * 上線前請自己讀過，並在執行後檢查分享設定。
+ * 框架作者沒有在真實雲端硬碟執行過這支程式。
  */
 var FRAMEWORK_REF = "main";
 var RAW_ROOT = "https://raw.githubusercontent.com/junyanzh/ai-career-framework/" + FRAMEWORK_REF + "/";
 var ROOT_TITLE = "我的 AI 職涯工作區";
+var INDEX_TITLE = "工作區索引";
 
 function initializeCareerWorkspace() {
   var manifest = JSON.parse(fetchText_("adapters/google-drive/folder-manifest.json"));
   var root = findSingleRoot_();
-  assertPrivate_(root);
+  assertOwnedAndPrivate_(root);
   var today = Utilities.formatDate(new Date(), "Asia/Taipei", "yyyy-MM-dd");
   var workspaceId = newWorkspaceId_();
-  var configFile = findFileByTitle_(root, "工作區設定");
-  if (configFile && isExistingWorkspace_(readBody_(configFile))) {
-    Logger.log("已有工作區，不重建：" + root.getUrl());
-    return root.getUrl();
-  }
-
   var folders = {".": root};
+  var links = [linkLine_(".", ROOT_TITLE, root)];
   var created = [];
+
   manifest.items.forEach(function (item) {
     if (item.kind !== "folder" || item.logical_path === ".") {
       return;
     }
     var parent = folders[parentPath_(item.logical_path)] || root;
     var found = parent.getFoldersByName(item.title);
-    if (found.hasNext()) {
-      folders[item.logical_path] = found.next();
-      return;
+    var folder = found.hasNext() ? found.next() : null;
+    if (!folder) {
+      folder = parent.createFolder(item.title);
+      created.push(item.logical_path);
     }
-    var folder = parent.createFolder(item.title);
-    assertPrivate_(folder);
+    assertOwnedAndPrivate_(folder);
     folders[item.logical_path] = folder;
-    created.push(item.title);
+    links.push(linkLine_(item.logical_path, item.title, folder));
   });
 
   manifest.items.forEach(function (item) {
@@ -47,7 +45,11 @@ function initializeCareerWorkspace() {
       return;
     }
     var parent = folders[parentPath_(item.logical_path)] || root;
-    if (parent.getFilesByName(item.title).hasNext()) {
+    var existing = parent.getFilesByName(item.title);
+    if (existing.hasNext()) {
+      var kept = existing.next();
+      assertOwnedAndPrivate_(kept);
+      links.push(linkLine_(item.logical_path, item.title, kept));
       return;
     }
     var text = fetchText_("workspace-template/" + item.logical_path);
@@ -59,25 +61,26 @@ function initializeCareerWorkspace() {
     }
     if (item.logical_path === "workspace-state/session-log.md") {
       text += "\n\n## " + today + "\n\n"
-        + "Apps Script 寫入公開範本。請再看一次雲端硬碟的分享是否只有你。"
-        + "這支程式在框架發布時沒有被作者實機執行。確認私人之前不要貼上個人經歷。\n";
+        + "Apps Script 依清單補上缺少的檔案，沒有改既有內文。"
+        + "這支程式在框架發布時沒有被作者實機執行。\n";
     }
     var made = writeItem_(parent, item, text);
-    assertPrivate_(made);
-    created.push(item.title);
+    assertOwnedAndPrivate_(made);
+    links.push(linkLine_(item.logical_path, item.title, made));
+    created.push(item.logical_path);
   });
 
-  writeIndex_(root, created);
+  var index = writeIndex_(root, links);
+  assertOwnedAndPrivate_(index);
   Logger.log(root.getUrl());
+  Logger.log("這次新建：" + (created.length ? created.join(", ") : "無"));
   return root.getUrl();
 }
 
 function findSingleRoot_() {
   var found = DriveApp.getFoldersByName(ROOT_TITLE);
   if (!found.hasNext()) {
-    var created = DriveApp.createFolder(ROOT_TITLE);
-    assertPrivate_(created);
-    return created;
+    return DriveApp.createFolder(ROOT_TITLE);
   }
   var folder = found.next();
   if (found.hasNext()) {
@@ -86,34 +89,46 @@ function findSingleRoot_() {
   return folder;
 }
 
-function assertPrivate_(item) {
-  if (item.getSharingAccess() !== DriveApp.Access.PRIVATE) {
-    throw new Error("不是私人的，已停止，不要匯入個人資料：" + item.getName());
+function assertOwnedAndPrivate_(item) {
+  var access = item.getSharingAccess();
+  if (access !== DriveApp.Access.PRIVATE) {
+    throw new Error("分享不是私人（含連結或網域）：" + item.getName());
+  }
+  if (item.getViewers().length || item.getEditors().length) {
+    throw new Error("有其他檢視者或編輯者：" + item.getName());
+  }
+  var me = currentEmail_();
+  var owner = ownerEmail_(item);
+  if (me && owner && me.toLowerCase() !== owner.toLowerCase()) {
+    throw new Error("擁有者不是目前登入者：" + item.getName());
   }
 }
 
-function findFileByTitle_(folder, title) {
-  var found = folder.getFilesByName(title);
-  return found.hasNext() ? found.next() : null;
-}
-
-function readBody_(file) {
+function currentEmail_() {
   try {
-    return DocumentApp.openById(file.getId()).getBody().getText();
+    return Session.getActiveUser().getEmail() || "";
   } catch (err) {
-    return file.getBlob().getDataAsString();
+    return "";
   }
 }
 
-function isExistingWorkspace_(text) {
-  var matched = String(text).match(/workspace_id:\s*(ws-[a-z0-9-]+)/);
-  return Boolean(matched) && matched[1] !== "ws-replace-me";
+function ownerEmail_(item) {
+  try {
+    var owner = item.getOwner();
+    return owner ? owner.getEmail() || "" : "";
+  } catch (err) {
+    return "";
+  }
 }
 
 function parentPath_(logicalPath) {
   var parts = String(logicalPath).split("/");
   parts.pop();
   return parts.length ? parts.join("/") : ".";
+}
+
+function linkLine_(logicalPath, title, item) {
+  return logicalPath + "\t" + title + "\t" + item.getId() + "\t" + item.getUrl();
 }
 
 function writeItem_(parent, item, text) {
@@ -137,23 +152,20 @@ function writeItem_(parent, item, text) {
   return docFile;
 }
 
-function writeIndex_(root, created) {
-  var note = created.length ? created.join("\n") : "這次沒有新建檔案。";
-  var existing = root.getFilesByName("工作區索引");
+function writeIndex_(root, links) {
+  var body = "邏輯路徑\t標題\tid\turl\n" + links.join("\n") + "\n";
+  var existing = root.getFilesByName(INDEX_TITLE);
   if (!existing.hasNext()) {
-    var doc = DocumentApp.create("工作區索引");
-    doc.getBody().setText("根資料夾： " + root.getUrl() + "\n\n這次建立：\n" + note + "\n\n不要把資料夾設成知道連結的任何人。");
-    DriveApp.getFileById(doc.getId()).moveTo(root);
-    return;
+    var doc = DocumentApp.create(INDEX_TITLE);
+    doc.getBody().setText(body);
+    var created = DriveApp.getFileById(doc.getId());
+    created.moveTo(root);
+    return created;
   }
-  if (!created.length) {
-    return;
-  }
-  try {
-    DocumentApp.openById(existing.next().getId()).getBody().appendParagraph("續建補上：\n" + note);
-  } catch (err) {
-    Logger.log("索引已存在且無法追加，未覆蓋：" + err);
-  }
+  var file = existing.next();
+  var opened = DocumentApp.openById(file.getId());
+  opened.getBody().setText(body);
+  return file;
 }
 
 function newWorkspaceId_() {

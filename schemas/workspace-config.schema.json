@@ -8,7 +8,7 @@
   "properties": {
     "schema_version": { "type": "string", "pattern": "^1\\.0\\.0$" },
     "document_type": { "const": "workspace_config" },
-    "framework_version": { "type": "string", "pattern": "^1\\.0\\.0$|^1\\.1\\.0$" },
+    "framework_version": { "type": "string", "pattern": "^1\\.0\\.0$|^1\\.1\\.[01]$" },
     "workspace_id": {
       "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
     },
@@ -40,6 +40,10 @@
         "template_ref": { "type": "string" },
         "template_commit": { "type": "string" }
       }
+    },
+    "prompts_index_url": {
+      "type": "string",
+      "description": "框架提示詞索引。私人工作區靠這個網址找到後續流程，不依賴當初那一次對話。"
     },
     "visibility_check": {
       "type": "object",

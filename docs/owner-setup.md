@@ -4,7 +4,11 @@
 
 框架儲存庫不要設成 Template。從它產生的複本會連測試和虛構人物一起複製出去。只有工作區範本庫可以當 Template。
 
-## 1. 建立公開範本庫
+以下第 1 到第 3 步已經完成：公開庫 `junyanzh/ai-career-workspace` 存在、Template 已勾選、部署金鑰與 `WORKSPACE_TEMPLATE_DEPLOY_KEY` 已設定，而且發布流程成功跑過一次。
+
+這份框架若再改 `workspace-template/`，合併到 `main` 之後請再手動執行一次 `publish-workspace-template`。不要在合併前跑，否則會發布尚未合併的內容。標籤仍請你自己決定，建議在確認範本庫內容後打 `v1.1.1`。
+
+## 1. 建立公開範本庫（已完成，留作紀錄）
 
 1. 打開 https://github.com/new
 2. 擁有者選 `junyanzh`，名稱填 `ai-career-workspace`

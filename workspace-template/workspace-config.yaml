@@ -1,6 +1,6 @@
 schema_version: "1.0.0"
 document_type: workspace_config
-framework_version: "1.1.0"
+framework_version: "1.1.1"
 workspace_id: ws-replace-me
 display_name: ""
 backend: unconfigured
@@ -10,10 +10,11 @@ created_on: null
 visibility: unknown
 provenance:
   framework_url: https://github.com/junyanzh/ai-career-framework
-  framework_version: "1.1.0"
+  framework_version: "1.1.1"
   template_repository: https://github.com/junyanzh/ai-career-workspace
-  template_ref: "1.1.0"
+  template_ref: "1.1.1"
   template_commit: ""
+prompts_index_url: https://github.com/junyanzh/ai-career-framework/blob/main/prompts/README.md
 visibility_check:
   platform_private: null
   checked_on: null
