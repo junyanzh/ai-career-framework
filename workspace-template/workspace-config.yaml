@@ -1,13 +1,25 @@
 schema_version: "1.0.0"
 document_type: workspace_config
-framework_version: "1.0.0"
+framework_version: "1.1.0"
 workspace_id: ws-replace-me
 display_name: ""
 backend: unconfigured
 locale: zh-Hant
 timezone: Asia/Taipei
 created_on: null
-visibility: private
+visibility: unknown
+provenance:
+  framework_url: https://github.com/junyanzh/ai-career-framework
+  framework_version: "1.1.0"
+  template_repository: https://github.com/junyanzh/ai-career-workspace
+  template_ref: "1.1.0"
+  template_commit: ""
+visibility_check:
+  platform_private: null
+  checked_on: null
+  method: not_checked
+  owner: ""
+  evidence: ""
 preferences:
   resume_length: 依目標地區習慣，不預設頁數
   primary_language: zh-Hant

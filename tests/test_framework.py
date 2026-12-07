@@ -85,15 +85,17 @@ class FrameworkTests(unittest.TestCase):
         self.assertIn("clm-pick-legacy-40", text)
         self.assertIn("estimate", text)
 
-    def test_init_workspace_sets_github_and_private(self):
+    def test_init_workspace_does_not_claim_privacy(self):
         script = ROOT / "adapters/github/init-workspace.sh"
         with tempfile.TemporaryDirectory() as tmp:
             dest = Path(tmp) / "career"
             subprocess.run(["bash", str(script), str(dest)], check=True, cwd=ROOT)
             config = (dest / "workspace-config.yaml").read_text(encoding="utf-8")
             self.assertIn("backend: github", config)
-            self.assertIn("visibility: private", config)
-            self.assertTrue((dest / "facts" / "profile.yaml").is_file())
+            self.assertIn("visibility: unknown", config)
+            self.assertIn("method: not_checked", config)
+            self.assertNotIn("workspace_id: ws-replace-me", config)
+            self.assertEqual(verify(dest, "starter"), [])
             again = subprocess.run(["bash", str(script), str(dest)], cwd=ROOT, capture_output=True, text=True)
             self.assertNotEqual(again.returncode, 0)
 
@@ -110,8 +112,10 @@ class FrameworkTests(unittest.TestCase):
         for logical in ("facts/profile.yaml", "job-tracker/applications.csv", "workspace-state/session-log.md"):
             self.assertIn(logical, text)
         script = (ROOT / "adapters/google-drive/initialize.gs").read_text(encoding="utf-8")
-        self.assertIn("應徵試算表", script)
+        self.assertIn("已有工作區，不重建", script)
+        self.assertIn("assertPrivate_", script)
         self.assertNotIn("setSharing", script)
+        self.assertNotIn("addEditor", script)
 
     def test_privacy_scanner_flags_non_example_email(self):
         from privacy_scan import scan

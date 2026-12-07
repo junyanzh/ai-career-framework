@@ -9,6 +9,9 @@
 | `python3 tools/export_bundle.py <工作區> <檔.json>` | 打包 | 已可使用 |
 | `python3 tools/import_bundle.py <檔.json> <空資料夾>` | 還原並核對雜湊 | 已可使用 |
 | `python3 tools/privacy_scan.py .` | 找非 example.com 信箱、手機與常見秘密格式 | 已可使用 |
+| `python3 tools/build_template_export.py --out <目錄> --commit <sha>` | 產出可發布的範本目錄 | 已可在本機使用 |
+| `python3 tools/drive_init_plan.py --check` | 確認雲端硬碟清單與範本一致 | 已可在本機使用 |
+| `bash tools/publish_workspace_template.sh` | 用部署金鑰推送範本庫 | 沒有金鑰會停止。尚未對真實範本庫執行 |
 
 安裝檢查所需套件：
 

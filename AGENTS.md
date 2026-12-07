@@ -4,9 +4,10 @@
 
 ## 開始前
 
-1. 讀 [README](README.md) 與 [架構決定](docs/decisions.md)。
-2. 確認使用者是要改框架，還是要經營自己的職涯。若是後者，停止把內容寫進這個公開儲存庫，改走 [初始化](prompts/initialize-workspace.md)，在使用者自己的私人工作區作業。
-3. 不要讀取、複製或公布任何未公開的個人職涯庫。
+1. 讀 [README](README.md)、[START-HERE.md](START-HERE.md) 與 [架構決定](docs/decisions.md)。
+2. 使用者若是來建立自己的職涯資料，立刻改走 [初始化](prompts/initialize-workspace.md)。不要把個人資料寫進這個公開儲存庫。在平台確認工作區屬於使用者且為私人之前，不要開始匯入履歷。
+3. 不要讀取、複製或公布任何未公開的個人職涯庫。不要 Fork 這個儲存庫來當私人工作區。
+4. 不要要求使用者把權杖或密碼貼到對話裡。
 
 ## 寫進這個儲存庫的內容
 

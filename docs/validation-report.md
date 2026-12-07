@@ -1,5 +1,37 @@
 # 驗證報告
 
+## 1.1.0 初始化
+
+建議版本 1.1.0。尚未打標籤。範本庫 `junyanzh/ai-career-workspace` 尚不存在，因此凡是依賴它的路徑都不是實測。
+
+| 情境 | 等級 | 說明 |
+| --- | --- | --- |
+| 本機 init-workspace.sh 產生唯一編號，且不把私人設成已確認 | Actually tested | 單元測試執行指令，並用檢查程式看產出 |
+| 目標資料夾已有檔案時拒絕覆蓋 | Actually tested | 第二次執行應失敗 |
+| 範本輸出不含虛構人物工作區，且可通過檢查與隱私掃描 | Actually tested | `build_template_export.py` |
+| 雲端硬碟清單與 workspace-template 每個檔案一致 | Actually tested | `drive_init_plan.py --check` |
+| 已有真實 workspace_id 時計畫為不重建 | Actually tested | `drive_init_plan.plan` |
+| 已有檔名時只建立缺少的項目 | Actually tested | 同上 |
+| 沒有部署金鑰時發布腳本停止且不連線 | Actually tested | 執行腳本，預期非零結束 |
+| 三份入口的初始化提示詞與 `prompts/bootstrap-prompt.txt` 相同 | Actually tested | 字串比對 |
+| 提示詞與路徑說明禁止 Fork | Actually tested | 字串比對 |
+| AI 用範本 API 建立私人儲存庫 | Not tested | 範本庫不存在，測試沒有呼叫 GitHub |
+| 使用者在網頁按 Generate | Not tested | 同上 |
+| `gh repo create --template` | Not tested | 沒有執行 |
+| 只有連線、把檔案寫進既有私人庫 | Simulated | 程序寫在 paths.md。檔案清單有本機測試，API 寫入沒有 |
+| 只有雲端硬碟、Apps Script 寫入完整文件 | Not tested | 程式已寫，沒有登入 Google |
+| 雲端硬碟中途失敗後再跑 | Simulated | 本機計畫函式測了略過；Apps Script 沒跑 |
+| 已有私人工作區時不重建 | Simulated | 本機計畫函式測了設定文字；沒有真實儲存庫 |
+| AI 只有讀取權限 | Simulated | 文件要求停下。沒有關掉寫入權再試 |
+| 誤建成公開儲存庫 | Simulated | 文件要求先改回 Private。沒有真的建公開庫 |
+| 重複執行本機初始化 | Actually tested | 非空目錄會停止 |
+| 範本版本發布到另一個庫 | Not tested | 庫與金鑰都不存在 |
+| GitHub 與雲端硬碟清單涵蓋同一套範本檔 | Actually tested | 清單由範本目錄產生並比對 |
+
+1.0.0 的檢查仍在下方，沒有被這張表取代。
+
+## 1.0.0
+
 日期：2026-12-07。框架版本 1.0.0。
 
 ## 實際跑過的檢查

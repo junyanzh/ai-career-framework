@@ -4,6 +4,7 @@
 
 | 檔案 | 流程 |
 | --- | --- |
+| `bootstrap-prompt.txt` | 給使用者複製的同一段初始化提示詞 |
 | `initialize-workspace.md` | 建立或找到私人工作區 |
 | `import-existing-resume.md` | 匯入舊履歷 |
 | `career-discovery.md` | 沒有履歷時的訪談 |

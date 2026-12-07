@@ -34,8 +34,12 @@ def scan(root: Path, extra_terms: list[str]) -> list[str]:
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
         for match in EMAIL_RE.finditer(text):
-            if not match.group(0).endswith("@example.com"):
-                findings.append(f"{path}: 非 example.com 信箱 {match.group(0)}")
+            address = match.group(0)
+            if address.endswith("@example.com"):
+                continue
+            if address in {"git@github.com"} or address.endswith("@users.noreply.github.com"):
+                continue
+            findings.append(f"{path}: 非 example.com 信箱 {address}")
         if PHONE_RE.search(text):
             findings.append(f"{path}: 疑似手機號碼")
         for pattern in SECRET_RES:

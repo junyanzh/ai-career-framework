@@ -5,7 +5,7 @@
 ## 開始工作之前
 
 1. 確認你有這個工作區的讀取權，若這次要改檔，還要有寫入權。沒有寫入權時，說明缺什麼，並給使用者可以自己完成的最短步驟。不要宣稱已經寫入。
-2. 讀 `workspace-config.yaml`。若 `backend` 是 `unconfigured`，先完成初始化，不要開始寫履歷。
+2. 讀 `workspace-config.yaml`。若 `backend` 是 `unconfigured`，或 `visibility_check.method` 是 `not_checked`，先完成 [初始化](../prompts/initialize-workspace.md)。設定檔裡的 private 不能代替平台上的私人權限。確認前不要寫入個人經歷。
 3. 讀 `guidelines/` 裡與這次寫作有關的規則。
 4. 讀 `workspace-state/current-state.md`、`pending-actions.md` 和最近的 `session-log.md`。不要假設上一個對話還在你的記憶裡。
 5. 依任務讀事實，不要每次把整個工作區讀完。先用 `facts/projects/README.md` 找識別碼，再打開該檔。
