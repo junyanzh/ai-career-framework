@@ -4,7 +4,7 @@
 
 作者：[Zhuang Junyan](https://github.com/junyanzh)（GitHub：`junyanzh`）  
 授權：MIT  
-版本：1.1.1（建議標籤，尚未由維護者標上）
+版本：1.1.2（建議標籤，尚未由維護者標上）
 
 第一次使用請先看 [START-HERE.md](START-HERE.md)。已有工作區、只用 GitHub、只用 Google 雲端硬碟，都從那一頁進到同一套初始化流程。
 
@@ -42,6 +42,10 @@
 ```
 
 較長的同一套步驟在 [prompts/bootstrap-prompt.txt](prompts/bootstrap-prompt.txt)，與上面這段不衝突。
+
+Claude Code 與 ChatGPT 通常可以直接讀這個儲存庫。Gemini 與 Perplexity 常常不行，請改貼 [prompts/offline-bootstrap.md](prompts/offline-bootstrap.md)。只能讀、不能寫入私人庫的 AI，要由你自己把產生的檔案存起來。
+
+匯入舊履歷之前，先拿掉客戶名稱與內部數字。私人儲存庫不代表雇主允許你把這些內容交給外部 AI。詳見 [隱私與安全](docs/privacy-and-security.md)。
 
 ## 日常可以請 AI 做的事
 
@@ -123,13 +127,20 @@ flowchart LR
 
 ## 檢查
 
+需要 Python 3.9 或更新。只使用工作區、請 AI 改檔的人不必安裝套件。
+
 ```bash
-python3 -m pip install -r requirements-dev.txt
-python3 -m unittest discover -s tests
-python3 tools/verify_workspace.py workspace-template
+python3 --version
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements-dev.txt
+python -m unittest discover -s tests
+python tools/verify_workspace.py workspace-template
 ```
 
-只使用工作區、請 AI 改檔的人不必安裝這些套件。
+Windows 請把 `source .venv/bin/activate` 換成 `.venv\Scripts\activate`。若 `pip install` 失敗，先確認已經執行過上一行的 `pip install --upgrade pip`。
+
 
 ## 參與與引用
 

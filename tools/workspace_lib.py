@@ -9,7 +9,6 @@ from pathlib import Path
 
 import yaml
 from jsonschema import Draft202012Validator
-from referencing import Registry, Resource
 
 FRONT_RE = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 EVIDENCE_RE = re.compile(r"<!--\s*evidence:\s*([a-z0-9-]+)\s*-->")
@@ -85,18 +84,30 @@ def load_documents(workspace: Path) -> list[tuple[Path, dict, str]]:
     return documents
 
 
-def schema_registry() -> Registry:
-    resources = []
+def _schema_store() -> dict:
+    store = {}
     for path in SCHEMA_DIR.glob("*.json"):
         contents = json.loads(path.read_text(encoding="utf-8"))
-        resources.append((contents["$id"], Resource.from_contents(contents)))
-    return Registry().with_resources(resources)
+        store[contents["$id"]] = contents
+    return store
 
 
 def validator_for(document_type: str) -> Draft202012Validator:
     filename = SCHEMA_BY_TYPE[document_type]
     schema = json.loads((SCHEMA_DIR / filename).read_text(encoding="utf-8"))
-    return Draft202012Validator(schema, registry=schema_registry())
+    store = _schema_store()
+    try:
+        from referencing import Registry, Resource
+
+        registry = Registry().with_resources(
+            [(key, Resource.from_contents(value)) for key, value in store.items()]
+        )
+        return Draft202012Validator(schema, registry=registry)
+    except ImportError:
+        from jsonschema import RefResolver
+
+        resolver = RefResolver(schema["$id"], schema, store=store)
+        return Draft202012Validator(schema, resolver=resolver)
 
 
 def iter_ids(data: dict) -> list[str]:

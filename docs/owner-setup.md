@@ -6,7 +6,7 @@
 
 以下第 1 到第 3 步已經完成：公開庫 `junyanzh/ai-career-workspace` 存在、Template 已勾選、部署金鑰與 `WORKSPACE_TEMPLATE_DEPLOY_KEY` 已設定，而且發布流程成功跑過一次。
 
-這份框架若再改 `workspace-template/`，合併到 `main` 之後請再手動執行一次 `publish-workspace-template`。不要在合併前跑，否則會發布尚未合併的內容。標籤仍請你自己決定，建議在確認範本庫內容後打 `v1.1.1`。
+這份框架若再改 `workspace-template/`，合併到 `main` 之後請再手動執行一次 `publish-workspace-template`。不要在合併前跑，否則會發布尚未合併的內容。標籤仍請你自己決定。1.1.1 已發布。這次建議在確認範本庫內容後打 `v1.1.2`。
 
 ## 1. 建立公開範本庫（已完成，留作紀錄）
 

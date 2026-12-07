@@ -1,5 +1,19 @@
 # 驗證報告
 
+## 1.1.2 macOS 與離線貼上
+
+建議版本 1.1.2。尚未打標籤。1.1.1 已發布，範本庫在這次修改前已同步到 `4689a9e`。這次改了 `workspace-template/`，合併後要再跑發布流程，範本庫才會跟上。
+
+| 情境 | 等級 | 說明 |
+| --- | --- | --- |
+| `init-workspace.sh` 在拒絕 `sed -i` 的假 sed 下仍完成設定 | Actually tested | 單元測試把這種 sed 放在 PATH 最前面。這不是一台真的 Mac |
+| 留下 `.init-incomplete` 後再執行，會補上 workspace_id 且不覆蓋其他檔 | Actually tested | 本機 bash |
+| 在真實 macOS 上執行初始化 | Not tested | 這台環境是 Linux |
+| 離線說明含短提示詞、工作區目錄、客戶名稱提醒 | Actually tested | 與來源檔比對 |
+| Python 版本不足時腳本在寫檔前停止 | Actually tested | 用一個假的 python3 |
+| 舊 pip 在每種系統上的安裝 | Not tested | 文件寫了虛擬環境與升級 pip，並釘選較舊的純 Python 套件 |
+| Gemini 或 Perplexity 實際貼上後的行為 | Simulated | 只檢查文件內容，沒有呼叫那些產品 |
+
 ## 1.1.1 冷啟動
 
 建議版本 1.1.1。尚未打標籤。範本庫已存在：https://github.com/junyanzh/ai-career-workspace ，`is_template` 為 true。發布流程曾成功，`TEMPLATE_COMMIT.txt` 在檢查當下是 `33f3c92a434663316aec9a5b4ddac4f79c45fd9a`。這次框架變更合併後，檔案內容會暫時與範本庫不同，直到作者再跑 `publish-workspace-template`。

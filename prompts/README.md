@@ -4,6 +4,7 @@
 
 | 檔案 | 流程 |
 | --- | --- |
+| `offline-bootstrap.md` | 給讀不到儲存庫的 AI 整篇貼上 |
 | `bootstrap-prompt-short.txt` | README 與 START-HERE 使用的短提示詞 |
 | `bootstrap-prompt.txt` | 同一套規則的長版提示詞 |
 | `initialize-workspace.md` | 建立或找到私人工作區 |

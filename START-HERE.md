@@ -23,6 +23,14 @@
 
 不需要 GitHub 帳號。請助理讀 [雲端硬碟快速開始](docs/quick-start-google-drive.md)。
 
+## 讀不到儲存庫的 AI
+
+Claude Code 與 ChatGPT 通常可以直接讀這個網址。Gemini 與 Perplexity 常常不行。請把 [prompts/offline-bootstrap.md](prompts/offline-bootstrap.md) 整篇貼給它們。
+
+只能讀網頁、不能寫入你的私人庫的 AI，可以產生文字，但你要自己存檔。
+
+匯入舊履歷之前，先拿掉客戶名稱與內部數字。私人儲存庫不代表雇主允許你把這些內容交給外部 AI。
+
 ## 給 AI 的入口
 
 助理要讀的順序是：這份檔、[README](README.md)、[初始化提示詞](prompts/initialize-workspace.md)、[作業說明](AGENTS.md)。
