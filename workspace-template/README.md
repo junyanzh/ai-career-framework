@@ -1,8 +1,12 @@
 # 職涯工作區範本
 
+作者：Zhuang Junyan（GitHub：`junyanzh`）。授權見 [LICENSE](LICENSE)。來源見 [SOURCE.md](SOURCE.md)。
+
 ## 這是什麼
 
-這是一份空白的私人工作區。初始化時把它複製到你自己的私人 GitHub 儲存庫或對應的雲端硬碟資料夾。不要把你的經歷填回公開的 `ai-career-framework`。
+這是一份空白工作區。初始化時把它放進你自己的私人 GitHub 儲存庫，或寫進你的雲端硬碟。不要把你的經歷填回公開的 `ai-career-framework`，也不要填回公開範本庫。
+
+公開範本庫上線後，根目錄會與此目錄相同。框架更新範本不會自動覆蓋你已經在用的私人複本。
 
 ## 為什麼存在
 

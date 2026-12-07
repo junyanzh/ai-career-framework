@@ -1,0 +1,360 @@
+{
+  "items": [
+    {
+      "logical_path": ".",
+      "title": "我的 AI 職涯工作區",
+      "kind": "folder"
+    },
+    {
+      "logical_path": "AGENTS.md",
+      "title": "AI 作業說明",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "LICENSE",
+      "title": "授權",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "README.md",
+      "title": "工作區說明",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "SOURCE.md",
+      "title": "範本來源",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "archive",
+      "title": "歷史材料",
+      "kind": "folder"
+    },
+    {
+      "logical_path": "archive/README.md",
+      "title": "歷史材料說明",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "facts",
+      "title": "事實",
+      "kind": "folder"
+    },
+    {
+      "logical_path": "facts/README.md",
+      "title": "事實說明",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "facts/certifications.yaml",
+      "title": "證照",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "facts/education.yaml",
+      "title": "學歷",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "facts/employment.yaml",
+      "title": "任職",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "facts/open-questions.md",
+      "title": "待確認問題",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "facts/profile.yaml",
+      "title": "個人基本資料",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "facts/projects",
+      "title": "專案",
+      "kind": "folder"
+    },
+    {
+      "logical_path": "facts/projects/README.md",
+      "title": "專案索引",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "facts/skills.yaml",
+      "title": "技能",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "guidelines",
+      "title": "寫作規則",
+      "kind": "folder"
+    },
+    {
+      "logical_path": "guidelines/README.md",
+      "title": "寫作規則說明",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "guidelines/company-descriptions.md",
+      "title": "組織短介紹",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "guidelines/confidentiality.md",
+      "title": "機密與對外界限",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "guidelines/regional-conventions.md",
+      "title": "地區習慣",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "guidelines/resume-writing.md",
+      "title": "履歷寫作規則",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "interview-prep",
+      "title": "面試準備",
+      "kind": "folder"
+    },
+    {
+      "logical_path": "interview-prep/README.md",
+      "title": "面試準備說明",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "interview-prep/question-bank.md",
+      "title": "題庫說明",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "job-tracker",
+      "title": "應徵追蹤",
+      "kind": "folder"
+    },
+    {
+      "logical_path": "job-tracker/README.md",
+      "title": "應徵追蹤說明",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "job-tracker/applications.csv",
+      "title": "應徵試算表",
+      "kind": "sheet"
+    },
+    {
+      "logical_path": "renderer",
+      "title": "呈現方式說明",
+      "kind": "folder"
+    },
+    {
+      "logical_path": "renderer/README.md",
+      "title": "呈現方式說明文件",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "renderer/render_resume.py",
+      "title": "履歷轉檔腳本",
+      "kind": "file"
+    },
+    {
+      "logical_path": "resumes",
+      "title": "履歷版本",
+      "kind": "folder"
+    },
+    {
+      "logical_path": "resumes/README.md",
+      "title": "履歷版本說明",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "targets",
+      "title": "目標職缺",
+      "kind": "folder"
+    },
+    {
+      "logical_path": "targets/README.md",
+      "title": "目標職缺說明",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates",
+      "title": "空白格式",
+      "kind": "folder"
+    },
+    {
+      "logical_path": "templates/README.md",
+      "title": "空白格式說明",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/application.md",
+      "title": "空白格式 application.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/employment.yaml",
+      "title": "空白格式 employment.yaml",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/examples",
+      "title": "欄位示範",
+      "kind": "folder"
+    },
+    {
+      "logical_path": "templates/examples/application.md",
+      "title": "欄位示範 application.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/examples/employment.yaml",
+      "title": "欄位示範 employment.yaml",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/examples/interview-case.md",
+      "title": "欄位示範 interview-case.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/examples/interview-question.md",
+      "title": "欄位示範 interview-question.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/examples/job-analysis.md",
+      "title": "欄位示範 job-analysis.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/examples/job-description.md",
+      "title": "欄位示範 job-description.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/examples/positioning.md",
+      "title": "欄位示範 positioning.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/examples/profile.yaml",
+      "title": "欄位示範 profile.yaml",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/examples/project-fact.md",
+      "title": "欄位示範 project-fact.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/examples/resume-version.md",
+      "title": "欄位示範 resume-version.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/examples/session-summary.md",
+      "title": "欄位示範 session-summary.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/examples/skills.yaml",
+      "title": "欄位示範 skills.yaml",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/interview-case.md",
+      "title": "空白格式 interview-case.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/interview-question.md",
+      "title": "空白格式 interview-question.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/job-analysis.md",
+      "title": "空白格式 job-analysis.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/job-description.md",
+      "title": "空白格式 job-description.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/positioning.md",
+      "title": "空白格式 positioning.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/profile.yaml",
+      "title": "空白格式 profile.yaml",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/project-fact.md",
+      "title": "空白格式 project-fact.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/resume-version.md",
+      "title": "空白格式 resume-version.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/session-summary.md",
+      "title": "空白格式 session-summary.md",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "templates/skills.yaml",
+      "title": "空白格式 skills.yaml",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "workspace-config.yaml",
+      "title": "工作區設定",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "workspace-state",
+      "title": "交接狀態",
+      "kind": "folder"
+    },
+    {
+      "logical_path": "workspace-state/README.md",
+      "title": "交接說明",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "workspace-state/current-state.md",
+      "title": "目前狀態",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "workspace-state/decisions.md",
+      "title": "決定紀錄",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "workspace-state/pending-actions.md",
+      "title": "待辦",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "workspace-state/session-log.md",
+      "title": "變更紀錄",
+      "kind": "doc"
+    },
+    {
+      "logical_path": "_generated/index",
+      "title": "工作區索引",
+      "kind": "doc",
+      "generated": true
+    }
+  ]
+}

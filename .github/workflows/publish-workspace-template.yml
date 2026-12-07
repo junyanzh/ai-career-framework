@@ -1,0 +1,32 @@
+name: publish-workspace-template
+
+# 只有在 main 上手動執行才會嘗試發布。
+# 拉取請求不會推送。沒有部署金鑰時，發布步驟失敗並說明原因，不會假裝已經同步。
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install -r requirements-dev.txt
+      - name: 寫入部署金鑰
+        env:
+          DEPLOY_KEY: ${{ secrets.WORKSPACE_TEMPLATE_DEPLOY_KEY }}
+        run: |
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "未設定 WORKSPACE_TEMPLATE_DEPLOY_KEY。沒有發布到範本庫。"
+            echo "請在儲存庫秘密中加入只適用於 junyanzh/ai-career-workspace 的寫入部署金鑰。"
+            exit 1
+          fi
+          umask 077
+          printf '%s\n' "$DEPLOY_KEY" > "$RUNNER_TEMP/workspace-template-deploy"
+      - name: 驗證並推送範本
+        env:
+          DEPLOY_KEY_FILE: ${{ runner.temp }}/workspace-template-deploy
+        run: bash tools/publish_workspace_template.sh

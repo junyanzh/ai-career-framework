@@ -4,7 +4,7 @@
 
 | 操作 | GitHub | Google 雲端硬碟 |
 | --- | --- | --- |
-| `initialize_workspace` | `github/init-workspace.sh` 產生資料夾。建立私人儲存庫需人在網站操作，或由已授權的助理建立 | `google-drive/initialize.gs` 在你自己的帳號建立骨架。文件內文仍要依範本寫入 |
+| `initialize_workspace` | 五條路徑見 `github/paths.md`。本機指令只複製資料夾，不建立遠端。範本 API 要等 `ai-career-workspace` 存在 | `google-drive/initialize.gs` 寫入完整範本並可續建。尚未在真實雲端硬碟執行 |
 | `load_workspace_config` | 讀 `workspace-config.yaml` | 讀「工作區設定」文件開頭的欄位 |
 | `list_documents` | 列目錄 | 列資料夾 |
 | `read_document` | 讀檔 | 讀文件或試算表 |

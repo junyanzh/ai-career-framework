@@ -5,7 +5,7 @@
 ## 開始之前
 
 1. 確認你讀得到這個工作區。這次若要修改，確認你寫得進去。做不到就說明缺的權限和最短手動步驟，不要宣稱已經寫好。
-2. 讀 `workspace-config.yaml`。`backend` 若是 `unconfigured`，先完成初始化。不要在還沒有工作區時開始寫履歷。
+2. 讀 `workspace-config.yaml`。`backend` 若是 `unconfigured`，或 `visibility_check.method` 仍是 `not_checked`，先完成初始化與平台上的私人確認。不要在這之前寫入個人經歷。`visibility: private` 這一行本身不算確認。
 3. 讀 `guidelines/resume-writing.md` 和 `guidelines/confidentiality.md`。
 4. 讀 `workspace-state/current-state.md`。記住其中的 `revision`。再讀 `pending-actions.md` 與 `session-log.md` 最後一段。
 5. 依任務讀取，不要每次讀完全部檔案。
