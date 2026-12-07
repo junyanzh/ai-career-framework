@@ -1,0 +1,45 @@
+schema_version: "1.0.0"
+document_type: skill_list
+skills:
+  - id: skl-python
+    name: Python
+    category: 資料整理與規則
+    evidence_ids:
+      - clm-booking-rules
+    proficiency_note: 用來整理預約紀錄與實作提醒規則，不是資料科學研究職。
+    verification:
+      status: confirmed
+      external_use: approved
+      confidentiality: internal
+      source: 對應 clm-booking-rules
+      source_type: user_statement
+      verified_on: "2026-03-08"
+    custom: {}
+  - id: skl-sql
+    name: SQL
+    category: 資料查詢
+    evidence_ids:
+      - clm-booking-rules
+    proficiency_note: 用來核對預約與出席紀錄。沒有獨立的資料倉儲建置主張。
+    verification:
+      status: confirmed
+      external_use: approved
+      confidentiality: internal
+      source: 對應 clm-booking-rules
+      source_type: user_statement
+      verified_on: "2026-03-08"
+    custom: {}
+  - id: skl-reconcile
+    name: 跨組對帳規則
+    category: 協作
+    evidence_ids:
+      - clm-member-reconcile
+    proficiency_note: 負責規則草稿與例外清單，上線執行是同事。
+    verification:
+      status: confirmed
+      external_use: approved
+      confidentiality: internal
+      source: 對應 clm-member-reconcile
+      source_type: user_statement
+      verified_on: "2026-03-09"
+    custom: {}

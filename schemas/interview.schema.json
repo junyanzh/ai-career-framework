@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/junyanzh/ai-career-framework/schemas/interview.schema.json",
+  "title": "面試案例或題目",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "document_type", "id", "title"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.0\\.0$" },
+    "document_type": {
+      "type": "string",
+      "enum": ["interview_case", "interview_question"]
+    },
+    "id": {
+      "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+    },
+    "title": { "type": "string" },
+    "target_id": {
+      "anyOf": [
+        { "type": "null" },
+        { "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id" }
+      ]
+    },
+    "related_fact_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+      }
+    },
+    "framework": { "type": "string" },
+    "question": { "type": "string" },
+    "intent": { "type": "string" },
+    "raw_answer": { "type": "string" },
+    "polished_answer": { "type": "string" },
+    "feedback": { "type": "string" },
+    "promote_to_fact": {
+      "type": "boolean",
+      "description": "預設必須是 false。潤飾過的說法不能直接變成已確認事實。"
+    },
+    "verification": {
+      "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/verification"
+    },
+    "custom": { "type": "object" }
+  }
+}

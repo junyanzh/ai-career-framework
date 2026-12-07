@@ -1,0 +1,17 @@
+schema_version: "1.0.0"
+document_type: skill_list
+skills:
+  - id: skl-example-display
+    name: 櫃位補貨安排
+    category: 門市營運
+    evidence_ids:
+      - clm-example-stockout
+    proficiency_note: 只在自己那一間門市調整過補貨週期，沒有推行到其他門市。
+    verification:
+      status: confirmed
+      external_use: approved
+      confidentiality: internal
+      source: 虛構範例，對應 prj-example-shelf
+      source_type: user_statement
+      verified_on: "2026-01-15"
+    custom: {}

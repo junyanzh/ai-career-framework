@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/junyanzh/ai-career-framework/schemas/skills.schema.json",
+  "title": "技能清單",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "document_type", "skills"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.0\\.0$" },
+    "document_type": { "const": "skill_list" },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name"],
+        "properties": {
+          "id": {
+            "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+          },
+          "name": { "type": "string" },
+          "category": { "type": "string" },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+            }
+          },
+          "proficiency_note": { "type": "string" },
+          "verification": {
+            "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/verification"
+          },
+          "custom": { "type": "object" }
+        }
+      }
+    }
+  }
+}

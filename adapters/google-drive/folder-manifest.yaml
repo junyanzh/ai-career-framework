@@ -1,0 +1,91 @@
+# 雲端硬碟資料夾對照。邏輯路徑用 GitHub 工作區的相對路徑。
+# kind: folder 資料夾、doc 文件、sheet 試算表。
+# 這份檔不包含任何人的檔案編號。
+items:
+  - logical_path: .
+    title: 我的 AI 職涯工作區
+    kind: folder
+  - logical_path: README.md
+    title: 工作區說明
+    kind: doc
+  - logical_path: AGENTS.md
+    title: AI 作業說明
+    kind: doc
+  - logical_path: workspace-config.yaml
+    title: 工作區設定
+    kind: doc
+  - logical_path: facts
+    title: 事實
+    kind: folder
+  - logical_path: facts/profile.yaml
+    title: 個人基本資料
+    kind: doc
+  - logical_path: facts/employment.yaml
+    title: 任職
+    kind: doc
+  - logical_path: facts/skills.yaml
+    title: 技能
+    kind: doc
+  - logical_path: facts/education.yaml
+    title: 學歷
+    kind: doc
+  - logical_path: facts/certifications.yaml
+    title: 證照
+    kind: doc
+  - logical_path: facts/open-questions.md
+    title: 待確認問題
+    kind: doc
+  - logical_path: facts/projects
+    title: 專案
+    kind: folder
+  - logical_path: facts/projects/README.md
+    title: 專案索引
+    kind: doc
+  - logical_path: guidelines
+    title: 寫作規則
+    kind: folder
+  - logical_path: guidelines/resume-writing.md
+    title: 履歷寫作規則
+    kind: doc
+  - logical_path: guidelines/confidentiality.md
+    title: 機密與對外界限
+    kind: doc
+  - logical_path: targets
+    title: 目標職缺
+    kind: folder
+  - logical_path: interview-prep
+    title: 面試準備
+    kind: folder
+  - logical_path: job-tracker
+    title: 應徵追蹤
+    kind: folder
+  - logical_path: job-tracker/applications.csv
+    title: 應徵試算表
+    kind: sheet
+  - logical_path: resumes
+    title: 履歷版本
+    kind: folder
+  - logical_path: renderer
+    title: 呈現方式說明
+    kind: folder
+  - logical_path: templates
+    title: 空白格式
+    kind: folder
+  - logical_path: workspace-state
+    title: 交接狀態
+    kind: folder
+  - logical_path: workspace-state/current-state.md
+    title: 目前狀態
+    kind: doc
+  - logical_path: workspace-state/decisions.md
+    title: 決定紀錄
+    kind: doc
+  - logical_path: workspace-state/pending-actions.md
+    title: 待辦
+    kind: doc
+  - logical_path: workspace-state/session-log.md
+    title: 變更紀錄
+    kind: doc
+  - logical_path: archive
+    title: 歷史材料
+    kind: folder

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/junyanzh/ai-career-framework/schemas/learning.schema.json",
+  "title": "學歷與證照",
+  "description": "education.yaml 與 certifications.yaml 共用這份結構，以 document_type 區分。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "document_type", "records"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.0\\.0$" },
+    "document_type": { "type": "string", "enum": ["education_list", "certification_list"] },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name"],
+        "properties": {
+          "id": {
+            "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+          },
+          "name": { "type": "string" },
+          "issuer": { "type": "string" },
+          "start": {
+            "anyOf": [
+              { "type": "null" },
+              { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" }
+            ]
+          },
+          "end": {
+            "anyOf": [
+              { "type": "null" },
+              { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" }
+            ]
+          },
+          "status_note": { "type": "string" },
+          "show_dates_externally": { "type": "boolean" },
+          "verification": {
+            "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/verification"
+          },
+          "custom": { "type": "object" }
+        }
+      }
+    }
+  }
+}

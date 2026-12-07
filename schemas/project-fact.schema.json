@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/junyanzh/ai-career-framework/schemas/project-fact.schema.json",
+  "title": "專案或經歷事實",
+  "description": "Markdown 檔開頭的 YAML 區塊。內文標題可隨資料變多再補，不要求一次寫完。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "document_type", "id", "title"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.0\\.0$" },
+    "document_type": { "const": "project_fact" },
+    "id": {
+      "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+    },
+    "title": { "type": "string" },
+    "organization_id": {
+      "anyOf": [
+        { "type": "null" },
+        { "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id" }
+      ]
+    },
+    "organization_name": { "type": "string" },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" }
+          ]
+        },
+        "end": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}$" }
+          ]
+        },
+        "precision": { "type": "string", "enum": ["month", "year", "approximate", "unknown"] },
+        "label": { "type": "string" }
+      }
+    },
+    "business_context": { "type": "string" },
+    "problem": { "type": "string" },
+    "personal_role": { "type": "string" },
+    "responsibilities": { "type": "array", "items": { "type": "string" } },
+    "actions": { "type": "array", "items": { "type": "string" } },
+    "methods_and_tools": { "type": "array", "items": { "type": "string" } },
+    "decisions": { "type": "array", "items": { "type": "string" } },
+    "collaborators": { "type": "array", "items": { "type": "string" } },
+    "deliverables": { "type": "array", "items": { "type": "string" } },
+    "status_note": { "type": "string" },
+    "owner_boundary": { "type": "string" },
+    "uncertainties": { "type": "array", "items": { "type": "string" } },
+    "confidentiality_note": { "type": "string" },
+    "related_interview_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+      }
+    },
+    "verification": {
+      "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/verification"
+    },
+    "claims": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/claim" }
+    },
+    "superseded_claims": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/claim" }
+    },
+    "custom": { "type": "object" }
+  },
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text"],
+      "properties": {
+        "id": {
+          "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+        },
+        "text": { "type": "string" },
+        "owner_boundary": { "type": "string" },
+        "must_not_extend": { "type": "string" },
+        "verification": {
+          "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/verification"
+        }
+      }
+    }
+  }
+}

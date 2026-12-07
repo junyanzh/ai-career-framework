@@ -1,0 +1,30 @@
+# 虛構填寫範例。人物周書宇與河岸文具都不存在。不要引用到正式履歷。
+schema_version: "1.0.0"
+document_type: profile
+id: per-example-shuyu
+display_name: 周書宇
+headline: 文具零售門市主任
+location: 台中市
+languages:
+  - name: 繁體中文
+    proficiency: 日常與文書
+    verification:
+      status: confirmed
+      external_use: approved
+      confidentiality: public_ok
+      source: 虛構範例，僅供格式
+      source_type: user_statement
+      verified_on: "2026-01-15"
+summary: 負責單店櫃位與排班。這個句子是格式示範。
+contacts:
+  - channel: email
+    value: shuyu.zhou.example@example.com
+    external_use: approved
+verification:
+  status: confirmed
+  external_use: approved
+  confidentiality: internal
+  source: 虛構範例
+  source_type: user_statement
+  verified_on: "2026-01-15"
+custom: {}

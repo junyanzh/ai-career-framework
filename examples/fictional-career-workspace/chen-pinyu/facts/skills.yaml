@@ -1,0 +1,31 @@
+schema_version: "1.0.0"
+document_type: skill_list
+skills:
+  - id: skl-waste
+    name: 單店損耗調整
+    category: 門市營運
+    evidence_ids:
+      - clm-waste-drop
+    proficiency_note: 只在自己當店長的那一間店調整每日烘焙量。
+    verification:
+      status: confirmed
+      external_use: approved
+      confidentiality: internal
+      source: 對應 clm-waste-drop
+      source_type: user_statement
+      verified_on: "2026-08-04"
+    custom: {}
+  - id: skl-roster
+    name: 門市排班執行
+    category: 門市營運
+    evidence_ids:
+      - clm-roster-hours
+    proficiency_note: 執行與回報異常。排班制度由區經理核定。
+    verification:
+      status: confirmed
+      external_use: approved
+      confidentiality: internal
+      source: 對應 clm-roster-hours
+      source_type: user_statement
+      verified_on: "2026-08-05"
+    custom: {}

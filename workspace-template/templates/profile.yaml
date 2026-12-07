@@ -1,0 +1,25 @@
+# 個人基本資料空白檔。複製到 facts/profile.yaml 再填。
+# display_name：履歷上的姓名。
+# headline：一句話說明你現在的專業方向，不是職缺頭銜的複製品。
+# location：城市即可，不必寫完整地址。
+# languages：每種語言一個 name，proficiency 用一句話，不要用沒有定義的分數。
+# contacts：channel 只能是 email、phone、website、other。external_use 決定能不能印在履歷上。
+# summary：可選的短述。沒有確認過的成就不要寫在這裡。
+# verification：整份基本資料的查核狀態。細節經歷仍以各專案為準。
+schema_version: "1.0.0"
+document_type: profile
+id: per-replace-me
+display_name: ""
+headline: ""
+location: ""
+languages: []
+contacts: []
+summary: ""
+verification:
+  status: unresolved
+  external_use: undecided
+  confidentiality: internal
+  source: ""
+  source_type: user_statement
+  verified_on: null
+custom: {}

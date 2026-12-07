@@ -1,0 +1,18 @@
+schema_version: "1.0.0"
+document_type: education_list
+records:
+  - id: edu-wanbei
+    name: 資訊工程學系
+    issuer: 灣北科技大學
+    start: "2014-09"
+    end: "2018-06"
+    status_note: 虛構學校，已畢業
+    show_dates_externally: true
+    verification:
+      status: confirmed
+      external_use: approved
+      confidentiality: public_ok
+      source: 虛構人物設定
+      source_type: user_statement
+      verified_on: "2026-03-01"
+    custom: {}

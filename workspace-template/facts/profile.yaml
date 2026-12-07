@@ -1,0 +1,17 @@
+schema_version: "1.0.0"
+document_type: profile
+id: per-self
+display_name: ""
+headline: ""
+location: ""
+languages: []
+contacts: []
+summary: ""
+verification:
+  status: unresolved
+  external_use: undecided
+  confidentiality: internal
+  source: ""
+  source_type: user_statement
+  verified_on: null
+custom: {}

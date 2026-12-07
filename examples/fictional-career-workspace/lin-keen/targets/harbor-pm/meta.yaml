@@ -1,0 +1,18 @@
+schema_version: "1.0.0"
+document_type: target
+id: tgt-harbor-pm
+company: 港灣軟體
+role_title: 產品經理
+requisition_id: HB-PM-204
+location: 台北市
+source_url: ""
+source_note: 虛構職缺，由範例作者撰寫，沒有真實徵才頁
+captured_on: "2026-11-12"
+workplace: 台北辦公室，每週可部分遠端
+unknown_fields:
+  - 薪水
+  - 團隊人數
+  - 是否需要出差
+application_id: app-harbor
+custom:
+  fictional: true

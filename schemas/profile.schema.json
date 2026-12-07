@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/junyanzh/ai-career-framework/schemas/profile.schema.json",
+  "title": "個人基本資料",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "document_type", "id"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.0\\.0$" },
+    "document_type": { "const": "profile" },
+    "id": {
+      "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+    },
+    "display_name": { "type": "string" },
+    "headline": { "type": "string" },
+    "location": { "type": "string" },
+    "languages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "proficiency": { "type": "string" },
+          "verification": {
+            "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/verification"
+          }
+        }
+      }
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["channel"],
+        "properties": {
+          "channel": { "type": "string", "enum": ["email", "phone", "website", "other"] },
+          "value": { "type": "string" },
+          "external_use": { "type": "string", "enum": ["approved", "withheld", "undecided"] }
+        }
+      }
+    },
+    "summary": { "type": "string" },
+    "verification": {
+      "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/verification"
+    },
+    "custom": { "type": "object" }
+  }
+}

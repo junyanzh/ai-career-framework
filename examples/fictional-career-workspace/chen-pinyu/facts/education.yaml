@@ -1,0 +1,18 @@
+schema_version: "1.0.0"
+document_type: education_list
+records:
+  - id: edu-nanda
+    name: 企業管理科
+    issuer: 南島商業專科學校
+    start: "2012-09"
+    end: "2015-06"
+    status_note: 虛構學校
+    show_dates_externally: true
+    verification:
+      status: confirmed
+      external_use: approved
+      confidentiality: public_ok
+      source: 虛構人物設定
+      source_type: user_statement
+      verified_on: "2026-08-01"
+    custom: {}

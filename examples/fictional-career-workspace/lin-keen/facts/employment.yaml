@@ -1,0 +1,41 @@
+schema_version: "1.0.0"
+document_type: employment_list
+records:
+  - id: emp-chengguang
+    organization: 澄光數位股份有限公司
+    organization_public_description: 為中小商家提供預約與會員系統的軟體公司。
+    official_title: 產品工程師
+    functional_title: ""
+    location: 台北市
+    start: "2022-03"
+    end: null
+    current: true
+    employment_type: full_time
+    summary: 負責預約提醒與會員資料相關功能，不是公司負責人。
+    verification:
+      status: confirmed
+      external_use: approved
+      confidentiality: internal
+      source: 2026-03-02 虛構人物確認職稱與到職月
+      source_type: user_statement
+      verified_on: "2026-03-02"
+    custom: {}
+  - id: emp-nanwan
+    organization: 南灣物流科技有限公司
+    organization_public_description: 做區域倉儲與配送系統的軟體公司。
+    official_title: 軟體工程師
+    functional_title: ""
+    location: 高雄市
+    start: "2018-07"
+    end: "2022-02"
+    current: false
+    employment_type: full_time
+    summary: 參與倉儲揀貨相關功能。沒有帶人職稱。
+    verification:
+      status: confirmed
+      external_use: approved
+      confidentiality: internal
+      source: 2026-03-12 更正舊履歷的帶人描述後，職稱仍維持軟體工程師
+      source_type: correction
+      verified_on: "2026-03-12"
+    custom: {}

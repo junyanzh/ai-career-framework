@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/junyanzh/ai-career-framework/schemas/job-analysis.schema.json",
+  "title": "職缺分析",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "document_type", "id", "target_id"],
+  "properties": {
+    "schema_version": { "type": "string", "pattern": "^1\\.0\\.0$" },
+    "document_type": { "const": "job_analysis" },
+    "id": {
+      "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+    },
+    "target_id": {
+      "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+    },
+    "interpreted_role": { "type": "string" },
+    "interpretation_note": {
+      "type": "string",
+      "description": "這裡是 AI 或使用者的解讀，不是職缺原文，也不是候選人的事實。"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "statement"],
+        "properties": {
+          "id": {
+            "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+          },
+          "statement": { "type": "string" },
+          "importance": { "type": "string", "enum": ["must", "preferred", "unknown"] },
+          "source_quote": { "type": "string" },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "$ref": "https://github.com/junyanzh/ai-career-framework/schemas/common.schema.json#/$defs/id"
+            }
+          },
+          "gap_type": {
+            "type": "string",
+            "enum": ["none", "experience_gap", "documentation_gap", "unknown"]
+          },
+          "gap_note": { "type": "string" }
+        }
+      }
+    },
+    "unknowns": { "type": "array", "items": { "type": "string" } },
+    "untrusted_content_notes": { "type": "array", "items": { "type": "string" } },
+    "alignment_note": { "type": "string" },
+    "next_action": { "type": "string" },
+    "custom": { "type": "object" }
+  }
+}

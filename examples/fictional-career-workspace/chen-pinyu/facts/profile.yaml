@@ -1,0 +1,30 @@
+schema_version: "1.0.0"
+document_type: profile
+id: per-self
+display_name: 陳品妤
+headline: 區營運主任
+location: 高雄市
+languages:
+  - name: 繁體中文
+    proficiency: 日常與文書
+    verification:
+      status: confirmed
+      external_use: approved
+      confidentiality: public_ok
+      source: 虛構人物設定
+      source_type: user_statement
+      verified_on: "2026-08-01"
+summary: 做過單店店長與四間門市的區營運。沒有加盟拓展經驗。
+contacts:
+  - channel: email
+    value: pinyu.chen.example@example.com
+    external_use: approved
+verification:
+  status: confirmed
+  external_use: approved
+  confidentiality: internal
+  source: 虛構例子
+  source_type: user_statement
+  verified_on: "2026-08-01"
+custom:
+  fictional: true
