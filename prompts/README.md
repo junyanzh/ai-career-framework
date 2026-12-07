@@ -4,6 +4,7 @@
 
 | 檔案 | 流程 |
 | --- | --- |
+| `adaptive-adoption.md` | 依個人需求自由設計，不必採用完整範本 |
 | `offline-bootstrap.md` | 給讀不到儲存庫的 AI 整篇貼上 |
 | `bootstrap-prompt-short.txt` | README 與 START-HERE 使用的短提示詞 |
 | `bootstrap-prompt.txt` | 同一套規則的長版提示詞 |
@@ -21,4 +22,4 @@
 | `sync-workspace.md` | 多個助理交接 |
 | `export-and-migrate.md` | 備份與換存放處 |
 
-每份都包含 GitHub 與 Google 雲端硬碟的做法，以及一段可複製的提示詞。
+完整範本的工作流程包含 GitHub 與 Google 雲端硬碟做法。自由設計可以參考同樣的原則，使用自己的資料結構。

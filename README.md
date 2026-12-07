@@ -6,7 +6,9 @@
 授權：MIT  
 版本：1.1.2（建議標籤，尚未由維護者標上）
 
-第一次使用請先看 [START-HERE.md](START-HERE.md)。已有工作區、只用 GitHub、只用 Google 雲端硬碟，都從那一頁進到同一套初始化流程。
+第一次使用請先看 [START-HERE.md](START-HERE.md)。想理解方法，可以直接讀 [核心心法](METHODOLOGY.md)。
+
+本專案是一套 AI 職涯知識管理方法，GitHub 與 Google 雲端硬碟是兩種完整參考實作，不是採用這套方法的必要條件。你也可以讓自己的 AI 參考分類後設計適合你的架構。
 
 這個框架把職涯資料分成事實、寫作規則、目標職缺、面試筆記和履歷版本。履歷是從已確認的事實選出來的。舊履歷上的句子不會自動變成事實。職缺上的要求也不會自動變成你的技能。
 
@@ -25,25 +27,26 @@
 
 ## 快速開始
 
-請先選一個只屬於你的私人位置。不要把個人經歷放進這個公開儲存庫，也不要 Fork 它。
+先選擇想採用的方式，再決定私人資料放在哪裡。已有工作區就沿用，不必重建。不要把個人經歷放進這個公開儲存庫，也不要 Fork 它來存放個人資料。
 
 | 你的情況 | 去哪裡 |
 | --- | --- |
 | 第一次使用 | [START-HERE.md](START-HERE.md) |
 | 已經有工作區 | 把網址和同一段提示詞交給 AI，不要重建 |
-| 使用 GitHub | 直接打開 https://github.com/junyanzh/ai-career-workspace/generate ，說明見 [docs/quick-start-github.md](docs/quick-start-github.md) |
-| 只用 Google 雲端硬碟 | [docs/quick-start-google-drive.md](docs/quick-start-google-drive.md) |
+| A：完整 GitHub 範本 | 直接打開 https://github.com/junyanzh/ai-career-workspace/generate ，說明見 [docs/quick-start-github.md](docs/quick-start-github.md) |
+| B：完整 Google 雲端硬碟範本 | [docs/quick-start-google-drive.md](docs/quick-start-google-drive.md) |
+| C：自由設計（建議初次嘗試者考慮） | [核心心法](METHODOLOGY.md) 與 [自由採用指引](prompts/adaptive-adoption.md)，可以沿用現有文件或任何合適的私人工具 |
 | 你是 AI 助理 | [prompts/initialize-workspace.md](prompts/initialize-workspace.md) 與 [AGENTS.md](AGENTS.md) |
 
 把這段貼給你的 AI 助理：
 
 ```text
-請用 https://github.com/junyanzh/ai-career-framework 幫我建立或接上私人職涯工作區。GitHub 請先向 API 確認 https://github.com/junyanzh/ai-career-workspace 存在、is_template 為真、檔案齊全，再用 https://github.com/junyanzh/ai-career-workspace/generate 。確認是我的私人空間之前不要寫入個人經歷。不要 Fork，也不要覆蓋已有檔案。
+請參考 https://github.com/junyanzh/ai-career-framework 的職涯知識管理心法，先了解我是否已有工作區，並讓我選擇 A：完整 GitHub 範本、B：完整 Google 雲端硬碟範本、C：自由設計（可沿用現有工具）。不確定時先推薦最簡單的方式，不要強制複製架構。只有選 A 才向 GitHub API 確認範本存在、is_template 為真、檔案齊全，再用 https://github.com/junyanzh/ai-career-workspace/generate 或適合的初始化路徑。確認私人權限之前不要寫入個人經歷；不要 Fork，不要覆蓋已有檔案。若讀不到框架，請依事實、個人規則、職涯機會、產出四類資訊分開管理，不虛構經歷，保留重要版本，並讓我選擇自己的方式。
 ```
 
 較長的同一套步驟在 [prompts/bootstrap-prompt.txt](prompts/bootstrap-prompt.txt)，與上面這段不衝突。
 
-Claude Code 與 ChatGPT 通常可以直接讀這個儲存庫。Gemini 與 Perplexity 常常不行，請改貼 [prompts/offline-bootstrap.md](prompts/offline-bootstrap.md)。只能讀、不能寫入私人庫的 AI，要由你自己把產生的檔案存起來。
+AI 能否讀取這個儲存庫取決於實際工具與權限。例如 Gemini 或 Perplexity 若讀不到，請直接貼上 [核心心法](METHODOLOGY.md) 或 [離線貼上說明](prompts/offline-bootstrap.md) 全文；不需要先連接 GitHub。只能讀、不能寫入私人空間的 AI，由你自己保存產出並在下次提供。
 
 匯入舊履歷之前，先拿掉客戶名稱與內部數字。私人儲存庫不代表雇主允許你把這些內容交給外部 AI。詳見 [隱私與安全](docs/privacy-and-security.md)。
 
@@ -64,7 +67,7 @@ Claude Code 與 ChatGPT 通常可以直接讀這個儲存庫。Gemini 與 Perple
 | 讓另一個 AI 接手 | [prompts/sync-workspace.md](prompts/sync-workspace.md) |
 | 換儲存位置 | [prompts/export-and-migrate.md](prompts/export-and-migrate.md) |
 
-每個檔案裡都有一段可以直接複製的提示詞，也寫了 GitHub 和雲端硬碟各自怎麼改檔。
+每個檔案裡都有一段可以直接複製的提示詞，也寫了 GitHub 和雲端硬碟各自怎麼改檔。自由設計的使用者可參考操作原則，不必沿用檔名、欄位或工具。
 
 ## 資料怎麼流動
 

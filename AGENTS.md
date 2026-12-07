@@ -4,9 +4,9 @@
 
 ## 開始前
 
-1. 讀 [README](README.md)、[START-HERE.md](START-HERE.md) 與 [架構決定](docs/decisions.md)。
-2. 使用者若是來建立自己的職涯資料，立刻改走 [初始化](prompts/initialize-workspace.md)。不要把個人資料寫進這個公開儲存庫。在平台確認工作區屬於使用者且為私人之前，不要開始匯入履歷。
-3. 不要讀取、複製或公布任何未公開的個人職涯庫。不要 Fork 這個儲存庫來當私人工作區。
+1. 讀 [README](README.md)、[START-HERE.md](START-HERE.md) 與 [核心心法](METHODOLOGY.md)。維護框架時再讀 [架構決定](docs/decisions.md)。
+2. 使用者若是來經營自己的職涯，先確認是否已有工作區，再讓他選 A：完整 GitHub 範本、B：完整 Google 雲端硬碟範本、C：自由設計。已選擇就直接接續；不確定時建議最簡單的方式。A、B 走 [初始化](prompts/initialize-workspace.md)；C 走 [自由採用指引](prompts/adaptive-adoption.md)，不強制範本、欄位、工具或驗證腳本。使用者已有架構時不得擅自重建。不要把個人資料寫進這個公開儲存庫。確認使用者的私人保存方式與權限之前，不要匯入個人經歷到外部空間。
+3. 不要讀取、複製或公布未經使用者授權的私人職涯庫。不要 Fork 這個儲存庫來當私人工作區。
 4. 不要要求使用者把權杖或密碼貼到對話裡。
 
 ## 寫進這個儲存庫的內容
