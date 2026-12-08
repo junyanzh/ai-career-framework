@@ -8,7 +8,7 @@
 
 第一次使用請先看 [START-HERE.md](START-HERE.md)。想理解方法，可讀 [完整指南](AI-CAREER-GUIDE.md) 或較短的 [核心心法](METHODOLOGY.md)。
 
-想讓聊天 AI 讀方法、而不必讀整個儲存庫：預期公開頁是 https://junyanzh.github.io/ai-career-framework/ 。撰寫時 GitHub Pages 尚未啟用，這個網址還不能開啟。離線純文字是 [docs/ai-career-guide.txt](docs/ai-career-guide.txt)。想用完整框架，仍使用本儲存庫。已經有私人工作區就繼續用，不要重建。
+想讓聊天 AI 讀方法、而不必讀整個儲存庫：公開頁已於 2026-12-08 部署，可公開讀取，網址是 https://junyanzh.github.io/ai-career-framework/ 。離線純文字是 [docs/ai-career-guide.txt](docs/ai-career-guide.txt)。想用完整框架，仍使用本儲存庫。已經有私人工作區就繼續用，不要重建。
 
 本專案是一套 AI 職涯知識管理方法，GitHub 與 Google 雲端硬碟是兩種完整參考實作，不是採用這套方法的必要條件。你也可以讓自己的 AI 參考分類後設計適合你的架構。
 
@@ -40,7 +40,7 @@
 | C：自由設計（建議初次嘗試者考慮） | [核心心法](METHODOLOGY.md) 與 [自由採用指引](prompts/adaptive-adoption.md)，可以沿用現有文件或任何合適的私人工具 |
 | 你是 AI 助理 | [prompts/initialize-workspace.md](prompts/initialize-workspace.md) 與 [AGENTS.md](AGENTS.md) |
 
-想只把方法交給 AI、而不必讀整個儲存庫，用這段。公開頁尚未部署；若打不開，改提供 [docs/ai-career-guide.txt](docs/ai-career-guide.txt)。
+想只把方法交給 AI、而不必讀整個儲存庫，用這段。公開頁已於 2026-12-08 可讀。若這個 AI 讀不到網頁，改提供 [docs/ai-career-guide.txt](docs/ai-career-guide.txt)。
 
 ```text
 請閱讀以下 AI Career Framework 指南：

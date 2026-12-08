@@ -60,7 +60,7 @@ pre {{ background: #fff; border: 1px solid #e7e0d6; padding: 0.8rem; overflow-x:
 </head>
 <body>
 <main>
-<p class="note">這是方法說明。預期網址尚未部署，請不要把它當成已經可以開啟的網站。純文字版：<a href="ai-career-guide.txt">ai-career-guide.txt</a>。原始碼：<a href="https://github.com/junyanzh/ai-career-framework">junyanzh/ai-career-framework</a>。</p>
+<p class="note">公開頁已於 2026-12-08 部署，可公開讀取。純文字版：<a href="ai-career-guide.txt">ai-career-guide.txt</a>。原始碼：<a href="https://github.com/junyanzh/ai-career-framework">junyanzh/ai-career-framework</a>。</p>
 {body}
 </main>
 </body>

@@ -4,7 +4,7 @@
 
 作者：Zhuang Junyan（GitHub：`junyanzh`）
 
-想讀完整方法、而不必讀整個儲存庫：預期頁面是 https://junyanzh.github.io/ai-career-framework/ 。撰寫時尚未部署，網址還不能開啟。離線檔是 [docs/ai-career-guide.txt](docs/ai-career-guide.txt)，說明原文是 [AI-CAREER-GUIDE.md](AI-CAREER-GUIDE.md)。想用完整框架，仍讀本儲存庫。已經有私人工作區就繼續用，不要重建。
+想讀完整方法、而不必讀整個儲存庫：公開頁已於 2026-12-08 部署，可公開讀取，網址是 https://junyanzh.github.io/ai-career-framework/ 。離線檔是 [docs/ai-career-guide.txt](docs/ai-career-guide.txt)，說明原文是 [AI-CAREER-GUIDE.md](AI-CAREER-GUIDE.md)。想用完整框架，仍讀本儲存庫。已經有私人工作區就繼續用，不要重建。
 
 ## 第一次使用
 
@@ -50,7 +50,7 @@ AI 的讀取能力取決於當下工具及權限。若 Gemini、Perplexity 或�
 
 ## 給讀公開頁的提示詞
 
-頁面尚未部署。打不開時，把離線指南交給 AI。
+公開頁已於 2026-12-08 可讀。這個 AI 若讀不到網頁，把離線指南交給它。
 
 ```text
 請閱讀以下 AI Career Framework 指南：

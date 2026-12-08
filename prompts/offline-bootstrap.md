@@ -16,7 +16,7 @@ C 不限制儲存工具或格式。最小架構只要四類資訊：Career Facts
 
 框架本體：https://github.com/junyanzh/ai-career-framework  
 完整方法指南（純文字，可整份上傳）：儲存庫裡的 `docs/ai-career-guide.txt`，說明原文是 `AI-CAREER-GUIDE.md`。  
-預期公開頁 https://junyanzh.github.io/ai-career-framework/ 撰寫時尚未部署，打不開就改用純文字指南。  
+公開頁 https://junyanzh.github.io/ai-career-framework/ 已於 2026-12-08 部署，可公開讀取。這個 AI 若讀不到網頁，改用純文字指南。  
 提示詞索引：https://github.com/junyanzh/ai-career-framework/blob/main/prompts/README.md  
 GitHub 直接建立私人工作區：https://github.com/junyanzh/ai-career-workspace/generate
 

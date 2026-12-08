@@ -13,7 +13,7 @@
 新增給聊天 AI 的完整方法指南與靜態頁來源。沒有改資料模型，沒有改 GitHub 或雲端硬碟轉接程式，沒有打標籤，也沒有跑發布流程。
 
 - `AI-CAREER-GUIDE.md` 說明最小架構與完整參考，不要求複製資料夾。
-- `docs/index.html` 與 `docs/ai-career-guide.txt` 由指南產生。GitHub Pages 尚未啟用。
+- `docs/index.html` 與 `docs/ai-career-guide.txt` 由指南產生。GitHub Pages 已於 2026-12-08 啟用，公開頁與純文字檔可公開讀取。
 - `docs/guide-coverage.md` 記錄涵蓋範圍與來源不一致之處。
 
 ## 1.1.2 — 尚未標籤
