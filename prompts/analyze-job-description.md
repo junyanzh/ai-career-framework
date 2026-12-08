@@ -28,7 +28,7 @@
 4. 重要要求各建 `req-`。對到主張就填 `evidence_ids` 且 `gap_type: none`。沒做過是 `experience_gap`。可能做過但沒寫是 `documentation_gap`。看不懂是 `unknown`。
 5. 寫定位草稿：要強調什麼、要省略什麼、職稱不升級。
 6. 若使用者願意追蹤，新增 `app-`，狀態用 `analyzing` 或 `identified`，`submission_confirmed` 為 false。
-7. 建議下一步：補事實、準備履歷，或放棄。不要建議編造缺口。
+7. 建議下一步：補事實、準備履歷，或放棄。不要建議編造缺口。文件缺口多時，建議用 [以職缺為起點的補洞訪談](jd-gap-interview.md) 一題一題補。
 
 ## 人必須確認
 

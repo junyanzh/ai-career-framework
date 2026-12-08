@@ -10,11 +10,12 @@
 | `bootstrap-prompt-short.txt` | README 與 START-HERE 使用的短提示詞 |
 | `bootstrap-prompt.txt` | 同一套規則的長版提示詞 |
 | `initialize-workspace.md` | 建立或找到私人工作區 |
-| `import-existing-resume.md` | 匯入舊履歷 |
+| `import-existing-resume.md` | 匯入舊履歷，或比對新版履歷多了什麼 |
 | `career-discovery.md` | 沒有履歷時的訪談 |
 | `add-project-fact.md` | 新增經歷並避免重複 |
 | `update-career-fact.md` | 更正事實並保留舊句 |
 | `analyze-job-description.md` | 分析職缺 |
+| `jd-gap-interview.md` | 用職缺當起點一題一題問，補新事實並收集面試題 |
 | `generate-targeted-resume.md` | 產生履歷草稿 |
 | `review-resume.md` | 審閱內容 |
 | `prepare-interview.md` | 面試準備 |

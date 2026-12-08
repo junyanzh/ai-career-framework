@@ -1,5 +1,17 @@
 # 驗證報告
 
+## Unreleased 補洞訪談與交接包
+
+只改提示詞與指南，沒有改資料模型、範本或工具。
+
+| 情境 | 等級 | 說明 |
+| --- | --- | --- |
+| 靜態頁與純文字和指南一致 | Actually tested | `python3 tools/build_guide_site.py --check` |
+| 新提示詞的相對連結、繁體字抽查、既有測試 | Actually tested | `python3 -m unittest discover -s tests` |
+| 補洞訪談是否真的同時寫出事實與題目、且不用引導式問法 | Not tested | 沒有把提示詞交給任何 AI 跑一輪 |
+| 新版履歷比對是否正確分成四類 | Not tested | 同上 |
+| Gemini 或 Perplexity 依交接包格式交出本次變更 | Not tested | 沒有呼叫那些產品 |
+
 ## 1.2.0 公開指南
 
 建議版本 1.2.0。尚未打標籤。GitHub Pages 已於 2026-12-08 由維護者啟用（Deploy from a branch，`main`，`/docs`）。

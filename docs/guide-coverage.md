@@ -9,13 +9,13 @@
 | 01 導論與心法 | `METHODOLOGY.md`、`README.md`、`docs/decisions.md` | Complete | 保留事實與產出分離、更正優先、職缺不是技能 |
 | 02 最小可行架構 | `METHODOLOGY.md`、`prompts/adaptive-adoption.md` | Complete | 四類資訊；一份文件即可 |
 | 03 完整參考架構 | `docs/architecture.md`、`workspace-template/` 各目錄 README | Summarized | 說明每部分的讀寫關係，不要求分成資料夾 |
-| 04 職涯事實 | `docs/data-model.md`、`prompts/import-existing-resume.md`、`prompts/career-discovery.md`、`prompts/add-project-fact.md`、`prompts/update-career-fact.md` | Complete | 查核、對外、機密、出處四個維度都在；識別碼標成可選 |
+| 04 職涯事實 | `docs/data-model.md`、`prompts/import-existing-resume.md`、`prompts/career-discovery.md`、`prompts/add-project-fact.md`、`prompts/update-career-fact.md` | Complete | 查核、對外、機密、出處四個維度都在；識別碼標成可選；新版履歷的四類比對 |
 | 05 個人規則與定位 | `workspace-template/guidelines/`、`prompts/adaptive-adoption.md` | Summarized | 事實、偏好、策略分開；地區頁數不是硬規定 |
 | 06 職缺分析 | `prompts/analyze-job-description.md`、`docs/data-model.md` | Complete | Match、Experience Gap、Documentation Gap、Unknown |
 | 07 履歷寫作與審閱 | `workspace-template/guidelines/resume-writing.md`、`prompts/generate-targeted-resume.md`、`prompts/review-resume.md` | Complete | 含好壞對照；不把版面審閱說成一定做得到 |
-| 08 面試準備 | `prompts/prepare-interview.md`、`prompts/record-interview-feedback.md` | Complete | 潤稿不自動成為事實 |
+| 08 面試準備 | `prompts/prepare-interview.md`、`prompts/record-interview-feedback.md`、`prompts/jd-gap-interview.md` | Complete | 潤稿不自動成為事實；補洞訪談同時產出事實與題目 |
 | 09 應徵管理 | `prompts/track-application.md` | Complete | 未送出不是已應徵；沉默不是拒絕 |
-| 10 AI 作業與交接 | `AGENTS.md`、`docs/ai-agent-guide.md`、`prompts/sync-workspace.md`、`prompts/export-and-migrate.md`、`workspace-template/workspace-state/` | Summarized | 說明為什麼要留摘要與備份；不強制 revision 欄位 |
+| 10 AI 作業與交接 | `AGENTS.md`、`docs/ai-agent-guide.md`、`prompts/sync-workspace.md`、`prompts/export-and-migrate.md`、`prompts/offline-bootstrap.md`、`workspace-template/workspace-state/` | Summarized | 說明為什麼要留摘要與備份；不強制 revision 欄位；不能寫入時的交接包格式 |
 | 11 隱私與安全 | `docs/privacy-and-security.md`、`examples/red-team/` | Complete | 未信任內容、最小權限、不代投 |
 | 12 採用方式 | `START-HERE.md`、`prompts/adaptive-adoption.md`、`docs/quick-start-github.md`、`docs/quick-start-google-drive.md`、`docs/validation-report.md` | Complete | 能力描述分開：維護者實測與自動測試 |
 | 13 虛構範例 | `examples/fictional-career-workspace/`、`examples/end-to-end-workflows/` | Summarized | 只用短劇情，不搬入完整事實庫 |

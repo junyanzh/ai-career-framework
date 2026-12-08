@@ -67,11 +67,12 @@ AI 能否讀取這個儲存庫取決於實際工具與權限。例如 Gemini 或
 
 | 你想做的事 | 提示詞 |
 | --- | --- |
-| 匯入舊履歷 | [prompts/import-existing-resume.md](prompts/import-existing-resume.md) |
+| 匯入舊履歷，或比對新版履歷 | [prompts/import-existing-resume.md](prompts/import-existing-resume.md) |
 | 從零回想經歷 | [prompts/career-discovery.md](prompts/career-discovery.md) |
 | 新增一段專案 | [prompts/add-project-fact.md](prompts/add-project-fact.md) |
 | 更正已寫下的事實 | [prompts/update-career-fact.md](prompts/update-career-fact.md) |
 | 分析一份職缺 | [prompts/analyze-job-description.md](prompts/analyze-job-description.md) |
+| 用職缺補經歷、同時收集面試題 | [prompts/jd-gap-interview.md](prompts/jd-gap-interview.md) |
 | 產生針對職缺的履歷 | [prompts/generate-targeted-resume.md](prompts/generate-targeted-resume.md) |
 | 檢查履歷是否越界 | [prompts/review-resume.md](prompts/review-resume.md) |
 | 更新應徵進度 | [prompts/track-application.md](prompts/track-application.md) |
