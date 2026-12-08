@@ -4,9 +4,11 @@
 
 作者：[Zhuang Junyan](https://github.com/junyanzh)（GitHub：`junyanzh`）  
 授權：MIT  
-版本：1.1.2（建議標籤，尚未由維護者標上）
+版本：1.2.0（建議標籤，尚未由維護者標上）
 
-第一次使用請先看 [START-HERE.md](START-HERE.md)。想理解方法，可以直接讀 [核心心法](METHODOLOGY.md)。
+第一次使用請先看 [START-HERE.md](START-HERE.md)。想理解方法，可讀 [完整指南](AI-CAREER-GUIDE.md) 或較短的 [核心心法](METHODOLOGY.md)。
+
+想讓聊天 AI 讀方法、而不必讀整個儲存庫：預期公開頁是 https://junyanzh.github.io/ai-career-framework/ 。撰寫時 GitHub Pages 尚未啟用，這個網址還不能開啟。離線純文字是 [docs/ai-career-guide.txt](docs/ai-career-guide.txt)。想用完整框架，仍使用本儲存庫。已經有私人工作區就繼續用，不要重建。
 
 本專案是一套 AI 職涯知識管理方法，GitHub 與 Google 雲端硬碟是兩種完整參考實作，不是採用這套方法的必要條件。你也可以讓自己的 AI 參考分類後設計適合你的架構。
 
@@ -38,7 +40,18 @@
 | C：自由設計（建議初次嘗試者考慮） | [核心心法](METHODOLOGY.md) 與 [自由採用指引](prompts/adaptive-adoption.md)，可以沿用現有文件或任何合適的私人工具 |
 | 你是 AI 助理 | [prompts/initialize-workspace.md](prompts/initialize-workspace.md) 與 [AGENTS.md](AGENTS.md) |
 
-把這段貼給你的 AI 助理：
+想只把方法交給 AI、而不必讀整個儲存庫，用這段。公開頁尚未部署；若打不開，改提供 [docs/ai-career-guide.txt](docs/ai-career-guide.txt)。
+
+```text
+請閱讀以下 AI Career Framework 指南：
+https://junyanzh.github.io/ai-career-framework/
+理解其職涯知識管理方法、資訊分類、元件關係、履歷寫作原則及 AI 協作方式。
+你不需要 Clone、Fork 或閱讀整個 GitHub Repository。
+請根據我的職涯背景、現有工具、使用習慣及你實際具備的能力，協助我選擇完整 GitHub 範本、完整 Google Drive 範本，或自行設計適合我的架構。
+如果你無法完整讀取頁面，請告訴我，我會提供離線指南文件。
+```
+
+若要沿用完整範本的檢查步驟，把這段貼給你的 AI 助理：
 
 ```text
 請參考 https://github.com/junyanzh/ai-career-framework 的職涯知識管理心法，先了解我是否已有工作區，並讓我選擇 A：完整 GitHub 範本、B：完整 Google 雲端硬碟範本、C：自由設計（可沿用現有工具）。不確定時先推薦最簡單的方式，不要強制複製架構。只有選 A 才向 GitHub API 確認範本存在、is_template 為真、檔案齊全，再用 https://github.com/junyanzh/ai-career-workspace/generate 或適合的初始化路徑。確認私人權限之前不要寫入個人經歷；不要 Fork，不要覆蓋已有檔案。若讀不到框架，請依事實、個人規則、職涯機會、產出四類資訊分開管理，不虛構經歷，保留重要版本，並讓我選擇自己的方式。

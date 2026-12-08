@@ -1,5 +1,19 @@
 # 驗證報告
 
+## 1.2.0 公開指南
+
+建議版本 1.2.0。尚未打標籤。GitHub Pages 尚未啟用，https://junyanzh.github.io/ai-career-framework/ 與 https://junyanzh.github.io/ai-career-framework/ai-career-guide.txt 都還不能當成已可開啟。
+
+| 情境 | 等級 | 說明 |
+| --- | --- | --- |
+| 重新產生 HTML 與 TXT 後與已提交檔案相同 | Actually tested | `python3 tools/build_guide_site.py --check` |
+| HTML 為 UTF-8、`lang="zh-Hant"`、主文在原始碼裡、沒有 script | Actually tested | 讀產生檔 |
+| 既有 Markdown 相對連結 | Actually tested | 原有連結測試 |
+| 既有工作區檢查與初始化測試 | Actually tested | 原有單元測試 |
+| 指南是否足夠讓 AI 完成十五項知識作業 | Simulated | 只核對指南裡有對應段落，沒有把指南交給外部 AI |
+| ChatGPT、Claude、Gemini、Perplexity 以網址或 TXT 閱讀 | Not tested | 沒有這些環境。頁面能否打開、是否讀完、是否理解、能否寫入私人工作區是四件不同的事 |
+| 維護者先前回報：generate 可用；雲端硬碟腳本在個人 Gmail 跑通，配額滿時文件建立失敗且不重複資料夾；Claude Code 與 ChatGPT 讀得到儲存庫，Gemini 與 Perplexity 不行 | Not tested | 本輪沒有重跑。自動測試仍未登入 Google，也未代替使用者建立儲存庫 |
+
 ## 1.1.2 macOS 與離線貼上
 
 建議版本 1.1.2。尚未打標籤。1.1.1 已發布，範本庫在這次修改前已同步到 `4689a9e`。這次改了 `workspace-template/`，合併後要再跑發布流程，範本庫才會跟上。

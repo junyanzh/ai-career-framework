@@ -202,6 +202,23 @@ class OnboardingTests(unittest.TestCase):
         self.assertIn(prompts_url, (ROOT / "workspace-template" / "workspace-config.yaml").read_text(encoding="utf-8"))
         self.assertIn("Gemini", (ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertIn("Gemini", (ROOT / "START-HERE.md").read_text(encoding="utf-8"))
+        recommended = (ROOT / "prompts" / "bootstrap-prompt-short.txt").read_text(encoding="utf-8")
+        page_prompt = "請閱讀以下 AI Career Framework 指南：\nhttps://junyanzh.github.io/ai-career-framework/"
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        start = (ROOT / "START-HERE.md").read_text(encoding="utf-8")
+        self.assertIn(page_prompt, readme)
+        self.assertIn(page_prompt, start)
+        self.assertIn("尚未部署", readme)
+        self.assertIn(recommended.strip(), readme)
+        subprocess.run([sys.executable, str(ROOT / "tools" / "build_guide_site.py"), "--check"], check=True, cwd=ROOT)
+        html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+        txt = (ROOT / "docs" / "ai-career-guide.txt").read_text(encoding="utf-8")
+        self.assertIn('lang="zh-Hant"', html)
+        self.assertNotIn("<script", html)
+        self.assertNotIn("fonts.googleapis", html)
+        self.assertIn("經驗缺口", html)
+        self.assertIn("經驗缺口", txt)
+        self.assertTrue((ROOT / "docs" / ".nojekyll").is_file())
 
     def test_drive_access_rules(self):
         self.assertTrue(assess_drive_access("PRIVATE", "me@example.com", "me@example.com", 0, 0)["ok"])

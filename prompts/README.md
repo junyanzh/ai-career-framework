@@ -5,6 +5,7 @@
 | 檔案 | 流程 |
 | --- | --- |
 | `adaptive-adoption.md` | 依個人需求自由設計，不必採用完整範本 |
+| `../AI-CAREER-GUIDE.md` | 給聊天 AI 的完整方法指南；靜態頁由它產生 |
 | `offline-bootstrap.md` | 給讀不到儲存庫的 AI 整篇貼上 |
 | `bootstrap-prompt-short.txt` | README 與 START-HERE 使用的短提示詞 |
 | `bootstrap-prompt.txt` | 同一套規則的長版提示詞 |

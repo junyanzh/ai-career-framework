@@ -4,6 +4,8 @@
 
 作者：Zhuang Junyan（GitHub：`junyanzh`）
 
+想讀完整方法、而不必讀整個儲存庫：預期頁面是 https://junyanzh.github.io/ai-career-framework/ 。撰寫時尚未部署，網址還不能開啟。離線檔是 [docs/ai-career-guide.txt](docs/ai-career-guide.txt)，說明原文是 [AI-CAREER-GUIDE.md](AI-CAREER-GUIDE.md)。想用完整框架，仍讀本儲存庫。已經有私人工作區就繼續用，不要重建。
+
 ## 第一次使用
 
 1. 複製下方的提示詞給你的 AI。已經有工作區就告訴它位置或提供文件。
@@ -45,6 +47,19 @@ AI 的讀取能力取決於當下工具及權限。若 Gemini、Perplexity 或�
 ## 給 AI 的入口
 
 助理先讀這份檔、[核心心法](METHODOLOGY.md) 與 [作業說明](AGENTS.md)。若選 A 或 B，再讀 [初始化提示詞](prompts/initialize-workspace.md)；若選 C，讀 [自由採用指引](prompts/adaptive-adoption.md)。
+
+## 給讀公開頁的提示詞
+
+頁面尚未部署。打不開時，把離線指南交給 AI。
+
+```text
+請閱讀以下 AI Career Framework 指南：
+https://junyanzh.github.io/ai-career-framework/
+理解其職涯知識管理方法、資訊分類、元件關係、履歷寫作原則及 AI 協作方式。
+你不需要 Clone、Fork 或閱讀整個 GitHub Repository。
+請根據我的職涯背景、現有工具、使用習慣及你實際具備的能力，協助我選擇完整 GitHub 範本、完整 Google Drive 範本，或自行設計適合我的架構。
+如果你無法完整讀取頁面，請告訴我，我會提供離線指南文件。
+```
 
 ## 複製給 AI 的提示詞
 
