@@ -1,30 +1,23 @@
 # 驗證報告
 
-## Unreleased 補洞訪談與交接包
+## 1.2.0
 
-只改提示詞與指南，沒有改資料模型、範本或工具。
+版本 1.2.0。標籤將由維護者在合併後建立，這裡不把標籤當成已經存在。GitHub Pages 已於 2026-12-08 由維護者啟用（Deploy from a branch，`main`，`/docs`）。公開指南、自由採用、補洞訪談與交接包都收在這個版本。沒有改資料模型、範本或工具。
 
 | 情境 | 等級 | 說明 |
 | --- | --- | --- |
 | 靜態頁與純文字和指南一致 | Actually tested | `python3 tools/build_guide_site.py --check` |
 | 新提示詞的相對連結、繁體字抽查、既有測試 | Actually tested | `python3 -m unittest discover -s tests` |
-| 補洞訪談是否真的同時寫出事實與題目、且不用引導式問法 | Simulated | 2026-12-08 由 Claude 子代理照提示詞對虛構人物陳品妤問答 3 題加 1 次追問，人扮演使用者。題目開放、沒有引導；模糊回答進待確認；「不會樞紐分析」「不控管預算」照實寫入；訂正保留舊句。不是 ChatGPT、Gemini 或真人使用者 |
-| 補洞訪談寫出的檔通過工作區檢查 | Simulated | 第一輪 11 個結構錯誤（自創欄位、`partial`、舊句缺編號）。補上欄位表後重跑剩 4 個，都是面試題缺 `title`；補進欄位表後，手動加上 `title` 即通過。補完後沒有再整輪重跑 |
+| 補洞訪談是否真的同時寫出事實與題目、且不用引導式問法 | Simulated | 2026-12-08 由 Grok 子代理照 `prompts/jd-gap-interview.md` 整輪重跑。人物是虛構的陳品妤，職缺是虛構的北岸商行股份有限公司區域營運督導。問了 5 題，含 1 次追問。題目開放、沒有引導。時數這類模糊回答進待確認。「不會樞紐分析」「不控管預算」照原話寫入。摘要後把「大概三位」訂正為「兩位」，舊句留在 `superseded_claims`。不是 ChatGPT、Gemini、Perplexity，也不是真人使用者。更早另有一輪 Claude 子代理的 3 題加 1 次追問，性質相同 |
+| 補洞訪談寫出的檔通過工作區檢查 | Simulated | 更早的紀錄：第一輪 11 個結構錯誤（自創欄位、`partial`、舊句缺編號）。補上欄位表後重跑剩 4 個，都是面試題缺 `title`；把 `title` 補進欄位表後，當時是手動加上 `title` 才通過，沒有整輪重跑。本輪整輪重跑 1 次：子代理寫完事實與面試題後沒有手動改檔，接著跑 `python3 tools/verify_workspace.py --profile example`。這一輪錯誤數 0，通過。提示詞的欄位表這次沒有再改 |
 | 新版履歷比對是否正確分成四類 | Simulated | 子代理只讀公開頁的純文字，比對虛構新版履歷：措辭變強與業績主張判為衝突，未寫的經歷判為這份沒寫，並交出本次變更。原格式沒有衝突段，已補上 |
 | Gemini 或 Perplexity 依交接包格式交出本次變更 | Not tested | 沒有呼叫那些產品 |
-
-## 1.2.0 公開指南
-
-建議版本 1.2.0。尚未打標籤。GitHub Pages 已於 2026-12-08 由維護者啟用（Deploy from a branch，`main`，`/docs`）。
-
-| 情境 | 等級 | 說明 |
-| --- | --- | --- |
 | 重新產生 HTML 與 TXT 後與已提交檔案相同 | Actually tested | `python3 tools/build_guide_site.py --check` |
 | HTML 為 UTF-8、`lang="zh-Hant"`、主文在原始碼裡、沒有 script | Actually tested | 讀產生檔 |
 | 既有 Markdown 相對連結 | Actually tested | 原有連結測試 |
 | 既有工作區檢查與初始化測試 | Actually tested | 原有單元測試 |
 | 指南是否足夠讓 AI 完成十五項知識作業 | Simulated | 只核對指南裡有對應段落，沒有把指南交給外部 AI |
-| 頁面可公開讀取 | Actually tested | 維護者啟用 Pages 後，2026-12-08 對 https://junyanzh.github.io/ai-career-framework/ 與 https://junyanzh.github.io/ai-career-framework/ai-career-guide.txt 皆得到 HTTP 200。本輪也用 curl 複核：HTML 標題為「AI 職涯知識管理指南」且有 1 到 15 的目錄，TXT 為可讀的繁體中文 |
+| 頁面可公開讀取 | Actually tested | 維護者啟用 Pages 後，2026-12-08 對 https://junyanzh.github.io/ai-career-framework/ 與 https://junyanzh.github.io/ai-career-framework/ai-career-guide.txt 皆得到 HTTP 200。當時也用 curl 複核：HTML 標題為「AI 職涯知識管理指南」且有 1 到 15 的目錄，TXT 為可讀的繁體中文。本輪沒有再測這兩個網址 |
 | ChatGPT、Claude、Gemini、Perplexity 是否讀完頁面內容 | Not tested | 沒有把頁面交給這些 AI |
 | ChatGPT、Claude、Gemini、Perplexity 是否理解正確 | Not tested | 沒有核對它們的回答 |
 | ChatGPT、Claude、Gemini、Perplexity 能否讀寫私人工作區 | Not tested | 頁面可讀不代表這些 AI 能寫入使用者的私人空間 |
