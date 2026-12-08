@@ -297,7 +297,7 @@ AI 不靠上一次對話的記憶，只以這次貼上的文件為準。讀到�
 - 維護者已在個人 Gmail 把雲端硬碟初始化腳本跑過一輪：第一次建立資料夾與文件，第二次回報沒有新建；索引含 id 與網址；分享是僅限擁有者。在雲端硬碟配額已滿的帳號，資料夾建立後、文件建立失敗（不允許此動作），再跑一次沒有重複資料夾。自動測試沒有登入 Google。
 - 維護者觀察到 Claude Code 與 ChatGPT 可以讀這個儲存庫，Gemini 與 Perplexity 不行。這不是對所有帳號的保證。
 
-直接入口在範本庫上線後是 https://github.com/junyanzh/ai-career-workspace/generate 。不要 Fork 公開庫。
+直接入口是 https://github.com/junyanzh/ai-career-workspace/generate 。範本庫已經上線。不要 Fork 公開庫。
 
 ## 13 虛構範例
 
@@ -326,6 +326,6 @@ AI 不靠上一次對話的記憶，只以這次貼上的文件為準。讀到�
 - GitHub：junyanzh
 - 授權：MIT
 - 原始儲存庫：https://github.com/junyanzh/ai-career-framework
-- 本指南對應建議版本：1.2.0（尚未標籤）
+- 本指南對應建議版本：1.2.0（標籤將由維護者在合併後建立）
 - 文件日期：2026-12-08
 - 公開頁：https://junyanzh.github.io/ai-career-framework/ （2026-12-08 已部署，可公開讀取）

@@ -4,7 +4,7 @@
 
 作者：[Zhuang Junyan](https://github.com/junyanzh)（GitHub：`junyanzh`）  
 授權：MIT  
-版本：1.2.0（建議標籤，尚未由維護者標上）
+版本：1.2.0（標籤將由維護者在合併後建立）
 
 第一次使用請先看 [START-HERE.md](START-HERE.md)。想理解方法，可讀 [完整指南](AI-CAREER-GUIDE.md) 或較短的 [核心心法](METHODOLOGY.md)。
 
