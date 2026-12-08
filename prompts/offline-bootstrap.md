@@ -15,6 +15,8 @@ C 不限制儲存工具或格式。最小架構只要四類資訊：Career Facts
 只能讀網頁、不能寫入你的私人儲存庫或雲端硬碟的 AI，可以依這份規則產生文字，但你必須自己把檔案存進私人工作區。它不能代替你按儲存。
 
 框架本體：https://github.com/junyanzh/ai-career-framework  
+完整方法指南（純文字，可整份上傳）：儲存庫裡的 `docs/ai-career-guide.txt`，說明原文是 `AI-CAREER-GUIDE.md`。  
+預期公開頁 https://junyanzh.github.io/ai-career-framework/ 撰寫時尚未部署，打不開就改用純文字指南。  
 提示詞索引：https://github.com/junyanzh/ai-career-framework/blob/main/prompts/README.md  
 GitHub 直接建立私人工作區：https://github.com/junyanzh/ai-career-workspace/generate
 
