@@ -9,6 +9,7 @@ import sys
 import tempfile
 import textwrap
 import unittest
+import urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -208,7 +209,8 @@ class OnboardingTests(unittest.TestCase):
         start = (ROOT / "START-HERE.md").read_text(encoding="utf-8")
         self.assertIn(page_prompt, readme)
         self.assertIn(page_prompt, start)
-        self.assertIn("尚未部署", readme)
+        self.assertIn("已於 2026-12-08", readme)
+        self.assertNotIn("尚未部署", readme)
         self.assertIn(recommended.strip(), readme)
         subprocess.run([sys.executable, str(ROOT / "tools" / "build_guide_site.py"), "--check"], check=True, cwd=ROOT)
         html = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
@@ -240,7 +242,12 @@ class OnboardingTests(unittest.TestCase):
         self.assertTrue(good["ok"])
         from check_template_repo import fetch_live
 
-        live = fetch_live()
+        try:
+            live = fetch_live()
+        except urllib.error.HTTPError as error:
+            if error.code == 403:
+                self.skipTest("GitHub API 速率限制，略過即時範本庫檢查")
+            raise
         self.assertTrue(live["is_template"])
         self.assertFalse(live["private"])
         self.assertEqual(len(live["template_commit"]), 40)

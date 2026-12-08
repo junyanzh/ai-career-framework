@@ -2,7 +2,7 @@ AI 職涯知識管理指南
 
 本指南給沒讀過儲存庫的人與聊天 AI。讀完就能理解方法、資訊怎麼分類、各部分如何相連，以及怎麼幫使用者建立他自己的職涯知識系統。不必複製本專案的資料夾、Schema 或程式。
 
-本頁是方法說明，不是已經上線的網站。預期網址是 https://junyanzh.github.io/ai-career-framework/ 。撰寫時 GitHub Pages 尚未啟用，請不要把這個網址當成已經可以打開。
+公開頁已於 2026-12-08 部署，可公開讀取：https://junyanzh.github.io/ai-career-framework/ 。純文字在 https://junyanzh.github.io/ai-career-framework/ai-career-guide.txt 。
 
 目錄
 
@@ -265,4 +265,4 @@ AI 職涯知識管理指南
 - 原始儲存庫：https://github.com/junyanzh/ai-career-framework
 - 本指南對應建議版本：1.2.0（尚未標籤）
 - 文件日期：2026-12-08
-- 公開頁預期網址：https://junyanzh.github.io/ai-career-framework/ （撰寫時尚未部署，不能當成已可開啟）
+- 公開頁：https://junyanzh.github.io/ai-career-framework/ （2026-12-08 已部署，可公開讀取）

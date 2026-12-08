@@ -2,7 +2,7 @@
 
 ## 1.2.0 公開指南
 
-建議版本 1.2.0。尚未打標籤。GitHub Pages 尚未啟用，https://junyanzh.github.io/ai-career-framework/ 與 https://junyanzh.github.io/ai-career-framework/ai-career-guide.txt 都還不能當成已可開啟。
+建議版本 1.2.0。尚未打標籤。GitHub Pages 已於 2026-12-08 由維護者啟用（Deploy from a branch，`main`，`/docs`）。
 
 | 情境 | 等級 | 說明 |
 | --- | --- | --- |
@@ -11,7 +11,10 @@
 | 既有 Markdown 相對連結 | Actually tested | 原有連結測試 |
 | 既有工作區檢查與初始化測試 | Actually tested | 原有單元測試 |
 | 指南是否足夠讓 AI 完成十五項知識作業 | Simulated | 只核對指南裡有對應段落，沒有把指南交給外部 AI |
-| ChatGPT、Claude、Gemini、Perplexity 以網址或 TXT 閱讀 | Not tested | 沒有這些環境。頁面能否打開、是否讀完、是否理解、能否寫入私人工作區是四件不同的事 |
+| 頁面可公開讀取 | Actually tested | 維護者啟用 Pages 後，2026-12-08 對 https://junyanzh.github.io/ai-career-framework/ 與 https://junyanzh.github.io/ai-career-framework/ai-career-guide.txt 皆得到 HTTP 200。本輪也用 curl 複核：HTML 標題為「AI 職涯知識管理指南」且有 1 到 15 的目錄，TXT 為可讀的繁體中文 |
+| ChatGPT、Claude、Gemini、Perplexity 是否讀完頁面內容 | Not tested | 沒有把頁面交給這些 AI |
+| ChatGPT、Claude、Gemini、Perplexity 是否理解正確 | Not tested | 沒有核對它們的回答 |
+| ChatGPT、Claude、Gemini、Perplexity 能否讀寫私人工作區 | Not tested | 頁面可讀不代表這些 AI 能寫入使用者的私人空間 |
 | 維護者先前回報：generate 可用；雲端硬碟腳本在個人 Gmail 跑通，配額滿時文件建立失敗且不重複資料夾；Claude Code 與 ChatGPT 讀得到儲存庫，Gemini 與 Perplexity 不行 | Not tested | 本輪沒有重跑。自動測試仍未登入 Google，也未代替使用者建立儲存庫 |
 
 ## 1.1.2 macOS 與離線貼上
